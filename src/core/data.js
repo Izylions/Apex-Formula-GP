@@ -31,9 +31,14 @@ const RACE_LENGTHS=[
  {v:15,n:'Half Full',sub:'15 laps · ~10m prac',pracSec:600},
  {v:30,n:'Full',sub:'30 laps · ~10m prac',pracSec:600}
 ];
-const APP_VER='1.4.2';
+const APP_VER='1.4.3';
+const FEEDBACK_CFG={email:'izylionsgaming@gmail.com',endpoint:'https://formsubmit.co/ajax/izylionsgaming@gmail.com',ghRepo:'Izylions/Apex-Formula-GP'};
 const PATCH_HISTORY=[
- {ver:'1.4.2',label:'Current · v1.4.2',sub:'Universal 2-Lane Pit Lane, Cross-Browser 60–120 FPS Boost & iPhone Safari Support',items:[
+ {ver:'1.4.3',label:'Current · v1.4.3',sub:'In-Game Player Feedback, Suggestions & Patch Newsletter Modal',items:[
+  {tag:'NEW',t:'In-Game Feedback, Suggestions & Patch Newsletter Modal',d:'Added a 💬 Feedback button on the Main Menu, top bar, and Post-Race Results screen so players can send feature suggestions, bug reports, gameplay feedback, or subscribe to future Apex GP patch updates directly inside the game (zero GitHub login needed) with a pre-filled GitHub Issue fallback.'},
+  {tag:'UI',t:'Auto-Attached Device/FPS Diagnostics & Mobile Landscape Form',d:'Submissions can auto-attach game version, PC/Mobile mode, screen resolution, browser, current circuit, and average FPS so bugs and performance issues can be fixed faster. Responsive zero-scroll layout supports PC, Android, and iPhone Safari with protected text-input focus guards.'}
+ ]},
+ {ver:'1.4.2',label:'Previous · v1.4.2',sub:'Universal 2-Lane Pit Lane, Cross-Browser 60–120 FPS Boost & iPhone Safari Support',items:[
   {tag:'PIT',t:'Separate Fast Travel Lane & Dedicated Team Pit Boxes (All 9 Circuits)',d:'Upgraded all 9 F1 circuits (both right-side and Marina Bay left-side pit lanes) with a single-file pit entry/exit chute feeding a dedicated Fast Travel Lane separated by a crisp lane divider from individual Team Pit Boxes / Service Bays directly in front of each team garage.'},
   {tag:'PHYSICS',t:'Smooth Diagonal Pull-In, Service & Safe-Release Pull-Out Routing',d:'Player pit autopilot and AI cars stay single-file in the Fast Travel Lane at 80 km/h, peel smoothly at an authentic diagonal angle into their assigned team pit box for tyre swaps and wing repair, check for fast-lane traffic (safe release with anti-deadlock cap), then merge cleanly back into the travel lane and rejoin the circuit.'},
   {tag:'FIX',t:'Multi-Car Pit Spacing, Non-Blocking Flow & Collision Prevention',d:'Added same-lane pit queue spacing, non-blocking fast-lane passage past stationary servicing cars and tucked pit crews, same-team double-stack waiting with timeout safety, zero-damage low-speed pit separation, and multiplayer pit-state flag sync so 2+ cars pitting simultaneously never collide, clip garages/crews, or get stuck.'},
