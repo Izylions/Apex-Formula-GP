@@ -4,16 +4,16 @@ window.APEX_PLATFORM = {
  isMobile: false,
  // Desktop PC high-quality rendering & HUD tuning (edit here without affecting Mobile)
  perf: {
-  dprCap: 1.25,
-  shadowSize: 1024,
-  aniso: 16,
-  sparks: 400,
-  ersP: 300,
-  hudMs: 33,       // ~30 Hz HUD refresh
-  mmMs: 50,        // ~20 Hz minimap refresh
+  dprCap: 1.0,
+  shadowSize: 512,
+  aniso: 8,
+  sparks: 240,
+  ersP: 180,
+  hudMs: 40,       // ~25 Hz HUD refresh (zero DOM layout stutter on Chrome/Edge/Safari)
+  mmMs: 66,        // ~15 Hz minimap refresh
   defaultFpsCap: 120,
   crowdWave: true,
-  fxVignette: true
+  fxVignette: false
  },
  defaultCam: 1,    // 1 = Close 3rd-Person Chase (0 = Wide Chase, 2 = T-Cam, 3 = Halo, 4 = Eagle Eye)
  bind(G) {
