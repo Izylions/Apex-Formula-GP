@@ -1,11 +1,11 @@
 # Apex Formula GP (Apex GP 3D) — Context Sync
 
-- **Current Version**: `v1.4.2`
+- **Current Version**: `v1.4.3`
 - **Repository**: `https://github.com/Izylions/Apex-Formula-GP` (`main`)
 - **Stack**: Modular HTML5 / CSS3 / Vanilla JS + Three.js `r128` + PeerJS `1.5.4` (PC & Mobile Landscape, up to `120 FPS` native render with decoupled `60 Hz` fixed-step physics + sub-frame interpolation).
 
 ## Module Map
-- `index.html` / `mobile.html`: Desktop + auto-routing entry and dedicated mobile landscape entry (`?v=1.4.2`).
+- `index.html` / `mobile.html`: Desktop + auto-routing entry and dedicated mobile landscape entry (`?v=1.4.3`), including `#fbModal` Feedback & Newsletter modal and `FEEDBACK_CFG` (`izylionsgaming@gmail.com` + GitHub Issue fallback).
 - `src/core/data.js`: `APP_VER`, `PATCH_HISTORY` (tabbed/collapsible What's New), `TEAMS` (11), `ROSTERS` (`2026`/`2027`), `TIRES`, `RACE_LENGTHS`, all 9 `TRACKS`, `TRACK_THEMES`, `pitBox(t) = 6 + t * 4`, `drawTrk()`, `drawDrv()`.
 - `src/core/world.js`: Procedural textures (`TX`), `Track` spline/elevation/DRS/dynamic safe barriers (`bwL`/`bwR`, `gvL`/`gvR`), 2-lane pit corridor geometry (`pitOff`, `pitApron`, `pitFastOff`, `pitLaneSep`, `pitBoxOff`, `pitWallOut`), `mkCar()`, `mkDriver()`, `Parts`, `Fireworks`.
 - `src/core/engine.js`: `SFX` (deep F1 `V8` synth), `Car` physics/tyres/pit bounds, `Game` loop, 9-circuit 3D world builder, universal 2-lane pit complex + multi-car pit routing (`pitTargetOff`, `pitQueueSpeed`, `pitSafeReleaseClear`, `pitBoxBusy`), `ctrlP`/`ctrlAI`/`aiPit`, HUD, menus, and PeerJS STUN/TURN multiplayer.

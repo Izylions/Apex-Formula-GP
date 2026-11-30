@@ -4,6 +4,16 @@ All notable changes, bug fixes, visual upgrades, and feature patches for **Apex 
 
 ---
 
+## [v1.4.3] — In-Game Player Feedback, Suggestions & Patch Newsletter Modal
+### Added
+- **In-Game Feedback, Suggestions & Newsletter Modal (`index.html`, `mobile.html`, `src/core/base.css`, `src/core/data.js`, `src/core/engine.js`)**:
+  - Added **`💬 Feedback`** quick button (`#qFb`), **`Feedback & Newsletter`** Main Menu entry (`#bFB`), and **`💬 Feedback`** button on Post-Race Results (`#rFb`).
+  - Built zero-scroll responsive `#fbModal` across PC and Mobile Landscape / iPhone Safari with category tags (`Suggestion`, `Bug Report`, `Gameplay`, `Circuit / Visuals`, `Mobile / Browser`), 500-char message counter, optional driver tag & **Patch Newsletter Email opt-in**, and auto-attached diagnostics (version, PC/Mobile mode, viewport, circuit, avg FPS, browser UA).
+  - Wired direct in-game AJAX submission (`FormSubmit.co` → `izylionsgaming@gmail.com`) with 25s anti-spam cooldown (zero GitHub account required for players) plus a pre-filled **`GitHub Issue ↗`** fallback (`Izylions/Apex-Formula-GP/issues/new`), and guarded keyboard/`selectstart`/`touchmove` listeners for `TEXTAREA` + `INPUT` focus safety.
+- **What's New & Cache Busting (`src/core/data.js`, `index.html`, `mobile.html`, `CONTEXT_SYNC.md`)**: Bumped `APP_VER` and asset queries to `v1.4.3` with `Current · v1.4.3` tab above `v1.4.2`.
+
+---
+
 ## [v1.4.2] — Universal 2-Lane Pit Lane, Cross-Browser 60–120 FPS Boost & iPhone Safari Support
 ### Added & Upgraded
 - **Separate Fast Travel Lane & Dedicated Team Pit Boxes Across All 9 Circuits (`src/core/world.js`, `src/core/data.js`, `src/core/engine.js`)**:
