@@ -4,13 +4,13 @@ window.APEX_PLATFORM = {
  isMobile: true,
  // Mobile lightweight 60 FPS rendering & HUD tuning (edit here without affecting PC)
  perf: {
-  dprCap: 1.25,
+  dprCap: 1.0,
   shadowSize: 512,
   aniso: 4,
-  sparks: 120,
-  ersP: 90,
-  hudMs: 66,       // ~15 Hz HUD refresh (lightweight at 60–120 FPS)
-  mmMs: 85,        // ~12 Hz minimap refresh
+  sparks: 100,
+  ersP: 80,
+  hudMs: 66,       // ~15 Hz HUD refresh (lightweight at 60–120 FPS on iOS Safari & Android)
+  mmMs: 90,        // ~11 Hz minimap refresh
   defaultFpsCap: 120,
   crowdWave: false,
   fxVignette: false
