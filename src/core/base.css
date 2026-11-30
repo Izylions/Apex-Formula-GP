@@ -185,8 +185,16 @@ body.touch #skipPrac{left:max(8px,env(safe-area-inset-left));top:calc(max(6px,en
 /* Scoreboard tyre compound badge (PC & Mobile) */
 #tower .tr .ty{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;font-size:10px;font-weight:900;font-style:normal;color:#0c1018;flex:none;line-height:1;border:1px solid rgba(0,0,0,.45)}
 #tower .tr .ty.S{background:#ff2a2a;color:#fff}#tower .tr .ty.M{background:#ffd400;color:#111}#tower .tr .ty.H{background:#f2f4f8;color:#111}
-html,body{width:100vw;height:100vh;height:100dvh;touch-action:none;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
-#gl{width:100vw;height:100vh;height:100dvh;touch-action:none}
+html,body{width:100vw;height:100vh;height:var(--vvh,100dvh);touch-action:none;-webkit-user-select:none;user-select:none;overscroll-behavior:none;-webkit-overflow-scrolling:touch}
+#gl{width:100vw;height:100vh;height:var(--vvh,100dvh);touch-action:none}
+/* Cross-Browser 60-120 FPS Compositor Optimization: remove live in-race backdrop-filter GPU blur readbacks on PC Chrome/Edge/Firefox/Safari */
+#hud .glass,#hud .btn,#qb .qbtn,#mm,#msg,#winBadge,#fx{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#hud .glass,#qb .qbtn{background:rgba(10,15,24,.88)}
+#fx{display:none}
+/* iPhone Safari Immersive Fullscreen Fallback & Dismissible Add-to-Home-Screen Tip */
+body.ios-fs #hint{display:none!important}
+#iosFsTip{display:none;position:fixed;left:50%;top:max(48px,calc(env(safe-area-inset-top) + 42px));transform:translateX(-50%);z-index:66;padding:8px 14px;gap:10px;align-items:center;font-size:12px;font-weight:700;max-width:min(460px,90vw);background:rgba(10,16,28,.95)!important;border:1.5px solid rgba(56,196,255,.7)!important;color:#eef6ff;pointer-events:auto;cursor:pointer;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#iosFsTip.on{display:flex}
 #rot{display:none;position:fixed;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);z-index:65;padding:6px 12px;gap:8px;align-items:center;font-size:12px;font-weight:700;white-space:nowrap;pointer-events:auto}
 #rot.hid{display:none!important}
 @media (max-width:760px) and (orientation:portrait){body.touch #rot{display:flex}}

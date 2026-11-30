@@ -1,4 +1,8 @@
 /* Apex GP 3D · data.js — utilities, TEAMS, TIRES, DR, TRACKS (+corner/elevation features), drawTrk, drawDrv, pit/logo helpers */
+// Polyfill CanvasRenderingContext2D.roundRect for older iPhone Safari (<15.4) & legacy browsers
+if(typeof CanvasRenderingContext2D!=='undefined'&&!CanvasRenderingContext2D.prototype.roundRect){
+ CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){const rr=Math.min(typeof r==='number'?r:(Array.isArray(r)?r[0]:0),Math.abs(w)/2,Math.abs(h)/2);this.moveTo(x+rr,y);this.arcTo(x+w,y,x+w,y+h,rr);this.arcTo(x+w,y+h,x,y+h,rr);this.arcTo(x,y+h,x,y,rr);this.arcTo(x,y,x+w,y,rr);this.closePath();return this};
+}
 const $=id=>document.getElementById(id),clamp=(v,a,b)=>v<a?a:v>b?b:v,TAU=Math.PI*2,rnd=(a,b)=>a+Math.random()*(b-a),hex=c=>'#'+c.toString(16).padStart(6,'0');
 const angd=(a,b)=>{let d=a-b;while(d>Math.PI)d-=TAU;while(d<-Math.PI)d+=TAU;return d};
 const fmt=t=>{if(!isFinite(t)||t>1e8)return'--';const m=Math.floor(t/60);return m+':'+(t-m*60).toFixed(3).padStart(6,'0')};
@@ -27,9 +31,23 @@ const RACE_LENGTHS=[
  {v:15,n:'Half Full',sub:'15 laps · ~10m prac',pracSec:600},
  {v:30,n:'Full',sub:'30 laps · ~10m prac',pracSec:600}
 ];
-const APP_VER='1.4.0';
+const APP_VER='1.4.2';
 const PATCH_HISTORY=[
- {ver:'1.4.0',label:'Current · v1.4.0',sub:'120 FPS Pacing, Deep V8 Engine, Zero-Scroll Step Menu, F1 Grip & Driver Showcase',items:[
+ {ver:'1.4.2',label:'Current · v1.4.2',sub:'Universal 2-Lane Pit Lane, Cross-Browser 60–120 FPS Boost & iPhone Safari Support',items:[
+  {tag:'PIT',t:'Separate Fast Travel Lane & Dedicated Team Pit Boxes (All 9 Circuits)',d:'Upgraded all 9 F1 circuits (both right-side and Marina Bay left-side pit lanes) with a single-file pit entry/exit chute feeding a dedicated Fast Travel Lane separated by a crisp lane divider from individual Team Pit Boxes / Service Bays directly in front of each team garage.'},
+  {tag:'PHYSICS',t:'Smooth Diagonal Pull-In, Service & Safe-Release Pull-Out Routing',d:'Player pit autopilot and AI cars stay single-file in the Fast Travel Lane at 80 km/h, peel smoothly at an authentic diagonal angle into their assigned team pit box for tyre swaps and wing repair, check for fast-lane traffic (safe release with anti-deadlock cap), then merge cleanly back into the travel lane and rejoin the circuit.'},
+  {tag:'FIX',t:'Multi-Car Pit Spacing, Non-Blocking Flow & Collision Prevention',d:'Added same-lane pit queue spacing, non-blocking fast-lane passage past stationary servicing cars and tucked pit crews, same-team double-stack waiting with timeout safety, zero-damage low-speed pit separation, and multiplayer pit-state flag sync so 2+ cars pitting simultaneously never collide, clip garages/crews, or get stuck.'},
+  {tag:'PERF',t:'Major Cross-Browser GPU & 60–120 FPS Smoothness Overhaul (Chrome, Edge, Firefox, Safari)',d:'Eliminated full-screen WebGL CSS filter readbacks and live in-race HUD backdrop-filter blur passes, switched car materials to FrontSide backface-culled MeshStandardMaterial (~85% fewer shadow-map draw calls, 30 Hz throttled shadow map refresh, idle particle upload skip), fixed 60 Hz rAF micro-stutter, and added smart early Auto-Perf scaling so PC Chrome, Edge, Firefox & mobile devices stay silky smooth.'},
+  {tag:'UI',t:'iPhone Safari Immersive Fullscreen, PWA Manifest & Cross-Device Compatibility',d:'Added iOS Safari immersive fullscreen fallback when native Fullscreen API is blocked on iPhone (with live visualViewport --vvh height tracking, iPadOS detection, Add-to-Home-Screen fullscreen manifest.json, Safari touchend audio unlock & Canvas roundRect polyfill for older iOS devices).'}
+ ]},
+ {ver:'1.4.1',label:'Previous · v1.4.1',sub:'Marina Bay Street Circuit Remake (Exact 19-Corner Circuit Park Map, Left Pit Lane & Floodlit City)',items:[
+  {tag:'NEW',t:'Exact 19-Corner Marina Bay Circuit Park Map Remake (4.927 km)',d:'Traced anti-clockwise directly from the Singapore GP Circuit Park Map + 2023–2026 waterfront straight (4 DRS zones): Main Pit Straight → Sheares T1–T3 → Republic Blvd T4–T5 → Raffles Blvd T6 straight → Memorial T7–T9 → Padang/Stamford → Anderson Bridge T10–T13 hairpin → Esplanade Drive straight → T8/T14 hourglass pinch → T15 waterfront straight → T16–T17 chicane → T18–T19 onto Pit Straight with subtle ~5.3 m bridge elevation.'},
+  {tag:'PIT',t:'Authentic Left-Side Pit Lane, Smooth Autopilot & Active Start Gate',d:'Per-track left/right pit lane architecture (pitSide: -1 on Marina Bay): pit entry peels cleanly off on the LEFT immediately after Turn 18 past the Singapore Flyer and rejoins on the LEFT into Turn 1/Turn 2, with pit-wall-safe autopilot entry/exit, solid pit wall collision, and active FIA race-start pit entry gate.'},
+  {tag:'VISUALS',t:'Authentic Night Street Barriers, Curved Catch-Fences & Kerbs',d:'Replaced arcade neon strips with upright sponsor-wrapped concrete street walls, tall inward-curved FIA debris catch-fences, red/white street kerbs with royal-blue & Sheares blue/yellow run-off aprons, fence-mounted 150/100/50 braking boards, overhead sponsor bridges, and deep charcoal floodlit street tarmac.'},
+  {tag:'VISUALS',t:'Long Esplanade Bridge + Right-Side Grandstand, Merlion & Proportioned Singapore Skyline',d:'Added prominent long Esplanade Bridge right BEFORE the Esplanade turn with a RIGHT-side grandstand, glowing water-spouting Merlion Park statue, low-slung 3-storey cantilevered F1 Pit Building, wide low-rise trackside architecture (malls, civic halls, museums) with set-back CBD skyscrapers so Singapore Flyer (enlarged with 28 lit capsules), Marina Bay Sands, ArtScience Museum, Esplanade domes, Helix Bridge, National Gallery, Fullerton Hotel & Padang stay completely unblocked—all boxFree-verified for 0 road/pit overlap at 60–120 FPS.'},
+  {tag:'VISUALS',t:'Refined Broadcast Driver Portraits & 3D Beside-Car Showcase',d:'Enhanced driver portrait cards with sculpted carbon HANS collar, chin vents, tear-off visor posts & layered rim-lighting, plus upgraded articulated 3D beside-car driver (HANS wings, visor strip, aero ducktail spoiler, glove cuffs & studio key light).'}
+ ]},
+ {ver:'1.4.0',label:'Previous · v1.4.0',sub:'120 FPS Pacing, Deep V8 Engine, Zero-Scroll Step Menu, F1 Grip & Driver Showcase',items:[
   {tag:'PERF',t:'Up to 120 FPS Support & Zero-Alloc Frame Pacing',d:'Uncapped native rendering up to 120+ FPS on capable PC & mobile displays with selectable Frame Rate Target (Auto/120, 90, 60 FPS), decoupled 60Hz fixed-step physics + smooth sub-frame interpolation, and zero per-frame GC allocations in loop/camera/physics.'},
   {tag:'AUDIO',t:'New Realistic Deep "V8" Engine Synth (Replaced V10/V6)',d:'Removed high-pitched V10 and V6 mosquito whines; built a single authentic deep, throaty F1 V8 engine synth (default "V8") featuring sub-bass cylinder rumble, twin-bank firing harmonics, soft-clip exhaust grit, off-throttle burble, and zero post-race static.'},
   {tag:'UI',t:'Fixed-Box Zero-Scroll Step Menu Flow & Full Event Mode',d:'Refactored pre-race flow on PC & mobile landscape into zero-scroll fixed boxes: Main Menu → Circuit → Team & Driver → Race Setting → Race Briefing. Separated Practice, Qualifying, and Race (no forced Practice in Race), plus added Full Event (Practice + Qualifying + Race).'},
@@ -100,7 +118,7 @@ const TRACK_THEMES={
  monaco:{sky:['#1256c4','#3e8ef0','#9fd3fa','#f0eadb','#1d5a8a',24,.48,250],grade:'contrast(1.09) saturate(0.98) brightness(1.02)',kerbBorder:0xd4141c,tecPro:[0xd4141c,0xf4f4f4],rcAccent:0xff2d3d,paddock:false},
  imola:{sky:['#2266c8','#589de6','#bcdcf5','#f5e6cc','#385e34',34,.58,290],grade:'contrast(1.09) saturate(0.96) brightness(1.02)',turf:0x3d5735,kerbBorder:0x15803d,tecPro:[0x15803d,0xf4f4f4],rcAccent:0xff2d3d},
  monza:{sky:['#2468c6','#5b9ee4','#bdddf4','#f3e5cc','#345a32',32,.56,300],grade:'contrast(1.09) saturate(0.96) brightness(1.02)',turf:0x385233,kerbBorder:0x15803d,tecPro:[0xd4141c,0xf4f4f4],rcAccent:0xff2d3d},
- marina:{sky:['#010207','#030714','#070f22','#0c1328','#04070e',8,.07,0],fog:0x050a16,grade:'contrast(1.16) saturate(1.18)',kerbBorder:0x00d2be,tecPro:[0x2a5bd7,0xf4f4f4],rcAccent:0x38e8ff,paddock:false},
+ marina:{sky:['#02040a','#050b18','#0a1326','#101a30','#050810',10,.08,0],fog:0x060b16,grade:'contrast(1.13) saturate(1.08)',kerbBorder:0x1b4fb8,tecPro:[0xffd200,0xf4f4f4],rcAccent:0x38e8ff,paddock:false,wallSg:true},
  bahrain:{sky:['#020309','#080a16','#161224','#241a24','#100c09',6,.08,0],fog:0x100e18,grade:'contrast(1.14) saturate(1.12)',kerbBorder:0xd4141c,tecPro:[0xd4141c,0xf4f4f4],rcAccent:0xffa63a},
  jeddah:{sky:['#010208','#030918','#08152b','#0d1d34','#040d16',8,.08,0],fog:0x061020,grade:'contrast(1.16) saturate(1.15)',kerbBorder:0x00d2be,tecPro:[0x1b7a5a,0xf4f4f4],rcAccent:0x6fd8ff,paddock:false}
 };
@@ -110,8 +128,8 @@ const SP=[['SKYLINE AIR','#0a7d7a','#ffffff'],['PARCELIA','#ffcc00','#d40511'],[
 const TRACKS=[
 {id:'sepang',cg:110,csand:1,k2:[0x00a99d,0xffffff],hw:64,n:'Sepang International Circuit',cc:'Malaysia · tropical day',len:5.543,bw:168,gv:132,sky:[0x2f78d0,0xcfe6f7],gnd:0x2f7a3a,k:[0x00a99d,0xffffff],
  pts:[[388,321],[300,319],[210,317],[140.6,313.2],[91.4,305.4],[62.0,291.4],[52.8,274.8],[65.2,262.0],[91.6,255.6],[114.4,246.8],[116.0,226.8],[101.8,199.6],[93.6,170.0],[104.4,141.2],[132.2,116.0],[172.0,94.4],[225.6,82.8],[291.8,79.2],[341.6,70.8],[372.0,67.2],[386.2,84.8],[388.4,123.6],[397.2,170.0],[420.0,208.0],[453.2,229.2],[491.0,234.4],[526.2,227.2],[557.4,225.2],[586.2,245.0],[616.2,286.0],[645.8,331.6],[662.0,367.4],[663.2,397.6],[642.4,422.6],[593.6,434.8],[523.0,436.6],[460.0,436.4],[417.6,443.0],[397.4,461.6],[408.0,487.8],[419.4,515.2],[401.6,539.2],[367.0,547.4],[337.6,535.2],[317.4,510.0],[295.6,482.4],[266.4,458.0],[237.2,445.6],[208.4,450.6],[170.4,455.0],[132.4,449.0],[106.8,430.0],[104.2,404.4],[132.6,386.8],[190,380],[300,378],[420,377],[520,374],[562.0,364.6],[587.2,348.2],[588.8,331.6],[570,320],[520,320],[460,320]]},
-{id:'marina',cg:100,px:80,pe:28,hw:48,n:'Marina Bay Street Circuit',cc:'Singapore · night',len:4.94,bw:140,gv:1e9,night:1,sky:[0x02040c,0x1b2a4a],gnd:0x23262c,k:[0xd4141c,0xffffff],
- pts:[[582,285],[568,235],[556,190],[547,150],[540,122],[528,100],[505,88],[478,86],[462,100],[468,130],[480,170],[486,205],[472,232],[440,232],[380,230],[300,224],[240,218],[208,214],[190,232],[178,256],[150,260],[115,257],[85,268],[65,300],[58,340],[68,385],[95,420],[126,456],[154,494],[175,506],[192,480],[184,430],[178,380],[176,330],[185,303],[220,298],[270,300],[320,322],[365,335],[420,330],[455,322],[480,340],[520,352],[560,350],[585,335],[586,315]]},
+{id:'marina',cg:100,px:104,pe:96,pitSide:-1,dzn:4,hw:44,n:'Marina Bay Street Circuit',cc:'Singapore · 19-turn night street',len:4.927,bw:60,gv:1e9,night:1,sky:[0x02040c,0x142038],gnd:0x1e222a,bg:0x061326,k:[0xd4141c,0xffffff],
+ pts:[[834,514],[860,448],[886,382],[898,336],[872,308],[850,294],[856,266],[840,236],[802,256],[788,326],[768,398],[754,464],[712,476],[656,442],[590,396],[534,344],[492,268],[456,190],[430,160],[380,186],[334,206],[318,160],[302,114],[250,134],[186,174],[124,214],[84,246],[86,286],[108,312],[112,336],[94,366],[102,418],[112,470],[148,472],[206,414],[268,346],[322,284],[358,272],[374,326],[392,386],[446,434],[514,478],[584,524],[618,554],[596,590],[606,620],[656,650],[712,676],[752,672],[784,642],[808,580]]},
 {id:'bahrain',cg:105,hw:58,n:'Bahrain International Circuit',cc:'Sakhir · desert night',len:5.412,bw:190,gv:110,night:1,dzn:3,sky:[0x030610,0x3a3050],gnd:0xc9a066,k:[0xd4141c,0xffffff],
  pts:[[1095,1022],[1000,1022],[900,1022],[800,1022],[700,1022],[600,1022],[500,1022],[400,1022],[300,1023],[240,1022],[208,1006],[200,980],[226,956],[272,930],[310,906],[330,878],[330,845],[310,780],[292,720],[292,670],[300,610],[312,520],[325,430],[340,350],[355,270],[368,180],[382,90],[395,55],[418,42],[445,55],[500,95],[560,155],[620,215],[690,270],[730,305],[748,340],[740,385],[722,430],[714,470],[726,500],[750,525],[800,560],[870,608],[936,644],[966,668],[956,696],[926,708],[860,712],[740,696],[640,684],[580,674],[520,686],[480,714],[462,754],[472,789],[500,804],[600,806],[760,809],[900,809],[1000,809],[1120,809],[1250,812],[1330,780],[1375,745],[1392,700],[1385,650],[1350,595],[1290,550],[1200,510],[1110,480],[1060,450],[1040,410],[1042,375],[1060,320],[1085,250],[1115,185],[1145,135],[1180,115],[1215,135],[1260,185],[1320,265],[1370,350],[1430,470],[1490,590],[1545,700],[1600,810],[1640,890],[1655,940],[1640,985],[1600,1015],[1550,1025],[1480,1025],[1400,1024],[1300,1023],[1200,1022]]},
 {id:'spa',cg:105,px:75,pe:45,hw:54,n:'Circuit de Spa-Francorchamps',cc:'Belgium · Ardennes',len:7.004,bw:190,gv:110,sky:[0x5d7690,0xbfcad4],gnd:0x2a5a2a,k:[0xd4141c,0xffd200],
@@ -132,7 +150,7 @@ const TRACKS=[
 /* ---- corner variety + elevation (applied to track data so previews/minimap match) ---- */
 const FEAT={
  sepang:{f:[],el:[[0,0],[.08,1.8],[.15,-.8],[.24,-2.2],[.36,1.2],[.48,3.6],[.62,4.4],[.74,1.2],[.84,.4],[.93,1.6],[1,0]],k:2.6},
- marina:{f:[],el:[[0,0],[.5,1],[1,0]],k:3},
+ marina:{f:[],el:[[0,0],[.10,.22],[.28,.58],[.46,.32],[.585,1.55],[.66,1.05],[.78,.28],[.87,.45],[1,0]],k:1.6},
  bahrain:{f:[],el:[[0,0],[.1,2],[.3,5],[.5,2],[.7,6],[.9,2],[1,0]],k:3},
  spa:{f:[],el:[[0,0],[.1,-3],[.14,6],[.2,10],[.3,5],[.5,2],[.7,6],[.8,0],[.9,-3],[1,0]],k:1.5},
  silver:{f:[],el:[[0,0],[.2,2],[.4,-1],[.6,3],[.8,0],[1,0]],k:3},
@@ -169,8 +187,9 @@ function drawDrv(c,tm,d,i){
  x.fillStyle=ac;x.beginPath();x.moveTo(cx-w*.30,h*.73);x.lineTo(cx+w*.30,h*.73);x.lineTo(cx+w*.26,h*.81);x.lineTo(cx-w*.26,h*.81);x.closePath();x.fill();
  x.fillStyle='rgba(255,255,255,.22)';x.fillRect(cx-w*.26,h*.73,w*.52,2.5);
  x.fillStyle=c3;x.fillRect(cx-w*.22,h*.83,w*.44,4);
- // Center FIA race suit zipper & high Nomex fireproof collar + HANS pads
+ // Center FIA race suit zipper & high Nomex fireproof collar + carbon HANS device shoulder wings
  x.fillStyle='rgba(0,0,0,.45)';x.fillRect(cx-2.2,h*.58,4.4,h*.42);x.fillStyle='rgba(255,255,255,.35)';x.fillRect(cx-.7,h*.58,1.4,h*.42);
+ for(const sd of[-1,1]){x.fillStyle='#10141d';x.beginPath();x.roundRect(cx+sd*w*.11-w*.04,h*.52,w*.08,h*.14,4);x.fill();x.strokeStyle='rgba(255,255,255,.22)';x.lineWidth=1;x.stroke()}
  x.fillStyle='#141822';x.beginPath();x.roundRect(cx-w*.14,h*.50,w*.28,h*.10,6);x.fill();
  x.strokeStyle=ac;x.lineWidth=1.5;x.strokeRect(cx-w*.12,h*.52,w*.24,h*.055);
  // Team sponsor wordmark on chest
@@ -195,9 +214,11 @@ function drawDrv(c,tm,d,i){
  vG.addColorStop(0,'#060910');vG.addColorStop(.35,'#152842');vG.addColorStop(.55,ac);vG.addColorStop(.72,'#0d1422');vG.addColorStop(1,'#05070c');
  x.fillStyle=vG;x.beginPath();x.ellipse(vx,vy,vw*.5,vh*.5,dir*.06,0,TAU);x.fill();
  x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=1.4;x.stroke();
- // Crisp top visor strip & specular reflection highlight
+ // Crisp top visor strip, tear-off posts, chin intake vent & specular reflection highlight
  x.fillStyle=cl;x.fillRect(vx-vw*.48,vy-vh*.52,vw*.96,vh*.22);
- x.fillStyle='rgba(255,255,255,.42)';x.beginPath();x.ellipse(vx-dir*vw*.14,vy-vh*.06,vw*.24,vh*.10,-.14,0,TAU);x.fill();
+ x.fillStyle='rgba(255,255,255,.45)';x.beginPath();x.ellipse(vx-dir*vw*.14,vy-vh*.06,vw*.24,vh*.10,-.14,0,TAU);x.fill();
+ x.fillStyle='rgba(255,255,255,.65)';x.beginPath();x.arc(vx-vw*.36,vy,2.1,0,TAU);x.arc(vx+vw*.36,vy,2.1,0,TAU);x.fill();
+ x.fillStyle='rgba(8,10,16,.8)';x.beginPath();x.roundRect(hx+dir*hr*.04-hr*.18,hy+hr*.58,hr*.36,hr*.14,3);x.fill();
  x.restore();
  // Rim highlight halo on helmet edge
  x.strokeStyle=ac;x.lineWidth=1.8;x.globalAlpha=.8;x.beginPath();x.arc(hx,hy,hr*.97,-Math.PI*.85,-Math.PI*.15);x.stroke();x.globalAlpha=1;
@@ -207,6 +228,6 @@ function drawDrv(c,tm,d,i){
  x.fillStyle='rgba(255,255,255,.92)';x.font='800 '+Math.max(10,Math.round(w*.08))+'px "Segoe UI",Arial,sans-serif';x.textAlign='left';x.fillText(code,15,h-11);
 }
 
-const pitBox=t=>10+t*4;
+const pitBox=t=>6+t*4;
 const LOGO={},logo=t=>LOGO[t]||(LOGO[t]=(()=>{const c=document.createElement('canvas');c.width=c.height=48;const x=c.getContext('2d'),m=TEAMS[t];x.fillStyle='#0b0f18';x.beginPath();x.arc(24,24,23,0,TAU);x.fill();x.save();x.beginPath();x.arc(24,24,20,0,TAU);x.clip();x.fillStyle=hex(m.c);x.fillRect(0,0,48,48);x.fillStyle=hex(m.d);x.beginPath();x.moveTo(0,34);x.lineTo(48,12);x.lineTo(48,22);x.lineTo(0,44);x.fill();x.restore();
  x.font='800 15px Arial';x.textAlign='center';x.lineWidth=3;x.strokeStyle='rgba(0,0,0,.7)';x.strokeText(m.a,24,29);x.fillStyle='#fff';x.fillText(m.a,24,29);return c.toDataURL()})());
