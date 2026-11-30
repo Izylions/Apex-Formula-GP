@@ -1,0 +1,9 @@
+{
+  "name": "Apex Formula GP 3D",
+  "short_name": "Apex GP 3D",
+  "start_url": "./mobile.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#05080e",
+  "theme_color": "#05080e"
+}
