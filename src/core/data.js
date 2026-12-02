@@ -31,50 +31,46 @@ const RACE_LENGTHS=[
  {v:15,n:'Half Full',sub:'15 laps · ~10m prac',pracSec:600},
  {v:30,n:'Full',sub:'30 laps · ~10m prac',pracSec:600}
 ];
-const APP_VER='1.4.3';
-const FEEDBACK_CFG={email:'izylionsgaming@gmail.com',endpoint:'https://formsubmit.co/ajax/izylionsgaming@gmail.com',ghRepo:'Izylions/Apex-Formula-GP'};
+const APP_VER='1.4.4';
+const FEEDBACK_CFG={endpoint:'https://formsubmit.co/ajax/bc7ce6c0d06d9a80467360f958caec2b',ghRepo:'Izylions/Apex-Formula-GP'};
 const PATCH_HISTORY=[
- {ver:'1.4.3',label:'Current · v1.4.3',sub:'In-Game Player Feedback, Suggestions & Patch Newsletter Modal',items:[
-  {tag:'NEW',t:'In-Game Feedback, Suggestions & Patch Newsletter Modal',d:'Added a 💬 Feedback button on the Main Menu, top bar, and Post-Race Results screen so players can send feature suggestions, bug reports, gameplay feedback, or subscribe to future Apex GP patch updates directly inside the game (zero GitHub login needed) with a pre-filled GitHub Issue fallback.'},
-  {tag:'UI',t:'Auto-Attached Device/FPS Diagnostics & Mobile Landscape Form',d:'Submissions can auto-attach game version, PC/Mobile mode, screen resolution, browser, current circuit, and average FPS so bugs and performance issues can be fixed faster. Responsive zero-scroll layout supports PC, Android, and iPhone Safari with protected text-input focus guards.'}
+ {ver:'1.4.4',status:'CURRENT',title:'Paddock UI Redesign, Career Mode (F2 → F1) & Bug Fixes',notes:[
+  'New Paddock Racing Main Menu with clearer layout, icon cards, and cleaner top/bottom button placement on PC and Mobile',
+  'New Career Mode: Story Mode (F2 Junior to F1 Champion across 6 animated cutscenes with your Team Principal & 2nd driver teammate) plus a full 9-Circuit GP Championship with WDC & WCC points',
+  'Interactive Contract Signing, animated driver/team principal story scenes, and a World Champion victory finale',
+  'Redesigned Updates popup as a simple vertical scrollable version list so every patch is quick and easy to read',
+  'Fixed Settings, Updates, and Feedback popups overlapping the Post-Race Results screen'
  ]},
- {ver:'1.4.2',label:'Previous · v1.4.2',sub:'Universal 2-Lane Pit Lane, Cross-Browser 60–120 FPS Boost & iPhone Safari Support',items:[
-  {tag:'PIT',t:'Separate Fast Travel Lane & Dedicated Team Pit Boxes (All 9 Circuits)',d:'Upgraded all 9 F1 circuits (both right-side and Marina Bay left-side pit lanes) with a single-file pit entry/exit chute feeding a dedicated Fast Travel Lane separated by a crisp lane divider from individual Team Pit Boxes / Service Bays directly in front of each team garage.'},
-  {tag:'PHYSICS',t:'Smooth Diagonal Pull-In, Service & Safe-Release Pull-Out Routing',d:'Player pit autopilot and AI cars stay single-file in the Fast Travel Lane at 80 km/h, peel smoothly at an authentic diagonal angle into their assigned team pit box for tyre swaps and wing repair, check for fast-lane traffic (safe release with anti-deadlock cap), then merge cleanly back into the travel lane and rejoin the circuit.'},
-  {tag:'FIX',t:'Multi-Car Pit Spacing, Non-Blocking Flow & Collision Prevention',d:'Added same-lane pit queue spacing, non-blocking fast-lane passage past stationary servicing cars and tucked pit crews, same-team double-stack waiting with timeout safety, zero-damage low-speed pit separation, and multiplayer pit-state flag sync so 2+ cars pitting simultaneously never collide, clip garages/crews, or get stuck.'},
-  {tag:'PERF',t:'Major Cross-Browser GPU & 60–120 FPS Smoothness Overhaul (Chrome, Edge, Firefox, Safari)',d:'Eliminated full-screen WebGL CSS filter readbacks and live in-race HUD backdrop-filter blur passes, switched car materials to FrontSide backface-culled MeshStandardMaterial (~85% fewer shadow-map draw calls, 30 Hz throttled shadow map refresh, idle particle upload skip), fixed 60 Hz rAF micro-stutter, and added smart early Auto-Perf scaling so PC Chrome, Edge, Firefox & mobile devices stay silky smooth.'},
-  {tag:'UI',t:'iPhone Safari Immersive Fullscreen, PWA Manifest & Cross-Device Compatibility',d:'Added iOS Safari immersive fullscreen fallback when native Fullscreen API is blocked on iPhone (with live visualViewport --vvh height tracking, iPadOS detection, Add-to-Home-Screen fullscreen manifest.json, Safari touchend audio unlock & Canvas roundRect polyfill for older iOS devices).'}
+ {ver:'1.4.3',status:'',title:'In-Game Feedback, Suggestions & Patch Newsletter',notes:[
+  'Added a Feedback & Newsletter button on the Main Menu and Post-Race screen so players can send ideas or bug reports straight to the admin without needing a GitHub account',
+  'Optional email newsletter sign-up to get notified about upcoming patches and auto-attached device/FPS info for faster bug fixes'
  ]},
- {ver:'1.4.1',label:'Previous · v1.4.1',sub:'Marina Bay Street Circuit Remake (Exact 19-Corner Circuit Park Map, Left Pit Lane & Floodlit City)',items:[
-  {tag:'NEW',t:'Exact 19-Corner Marina Bay Circuit Park Map Remake (4.927 km)',d:'Traced anti-clockwise directly from the Singapore GP Circuit Park Map + 2023–2026 waterfront straight (4 DRS zones): Main Pit Straight → Sheares T1–T3 → Republic Blvd T4–T5 → Raffles Blvd T6 straight → Memorial T7–T9 → Padang/Stamford → Anderson Bridge T10–T13 hairpin → Esplanade Drive straight → T8/T14 hourglass pinch → T15 waterfront straight → T16–T17 chicane → T18–T19 onto Pit Straight with subtle ~5.3 m bridge elevation.'},
-  {tag:'PIT',t:'Authentic Left-Side Pit Lane, Smooth Autopilot & Active Start Gate',d:'Per-track left/right pit lane architecture (pitSide: -1 on Marina Bay): pit entry peels cleanly off on the LEFT immediately after Turn 18 past the Singapore Flyer and rejoins on the LEFT into Turn 1/Turn 2, with pit-wall-safe autopilot entry/exit, solid pit wall collision, and active FIA race-start pit entry gate.'},
-  {tag:'VISUALS',t:'Authentic Night Street Barriers, Curved Catch-Fences & Kerbs',d:'Replaced arcade neon strips with upright sponsor-wrapped concrete street walls, tall inward-curved FIA debris catch-fences, red/white street kerbs with royal-blue & Sheares blue/yellow run-off aprons, fence-mounted 150/100/50 braking boards, overhead sponsor bridges, and deep charcoal floodlit street tarmac.'},
-  {tag:'VISUALS',t:'Long Esplanade Bridge + Right-Side Grandstand, Merlion & Proportioned Singapore Skyline',d:'Added prominent long Esplanade Bridge right BEFORE the Esplanade turn with a RIGHT-side grandstand, glowing water-spouting Merlion Park statue, low-slung 3-storey cantilevered F1 Pit Building, wide low-rise trackside architecture (malls, civic halls, museums) with set-back CBD skyscrapers so Singapore Flyer (enlarged with 28 lit capsules), Marina Bay Sands, ArtScience Museum, Esplanade domes, Helix Bridge, National Gallery, Fullerton Hotel & Padang stay completely unblocked—all boxFree-verified for 0 road/pit overlap at 60–120 FPS.'},
-  {tag:'VISUALS',t:'Refined Broadcast Driver Portraits & 3D Beside-Car Showcase',d:'Enhanced driver portrait cards with sculpted carbon HANS collar, chin vents, tear-off visor posts & layered rim-lighting, plus upgraded articulated 3D beside-car driver (HANS wings, visor strip, aero ducktail spoiler, glove cuffs & studio key light).'}
+ {ver:'1.4.2',status:'',title:'2-Lane Pit Lane, 60–120 FPS Boost & iPhone Safari Fullscreen',notes:[
+  'Separated the 80 km/h pit travel lane from each team’s pit box across all 9 circuits so cars never collide or get stuck during double pit stops',
+  'Smoother 60–120 FPS performance across PC Chrome, Edge, Firefox, Safari, and mobile phones',
+  'Improved iPhone Safari fullscreen mode, Add-to-Home-Screen web app support, and mobile touch audio unlock'
  ]},
- {ver:'1.4.0',label:'Previous · v1.4.0',sub:'120 FPS Pacing, Deep V8 Engine, Zero-Scroll Step Menu, F1 Grip & Driver Showcase',items:[
-  {tag:'PERF',t:'Up to 120 FPS Support & Zero-Alloc Frame Pacing',d:'Uncapped native rendering up to 120+ FPS on capable PC & mobile displays with selectable Frame Rate Target (Auto/120, 90, 60 FPS), decoupled 60Hz fixed-step physics + smooth sub-frame interpolation, and zero per-frame GC allocations in loop/camera/physics.'},
-  {tag:'AUDIO',t:'New Realistic Deep "V8" Engine Synth (Replaced V10/V6)',d:'Removed high-pitched V10 and V6 mosquito whines; built a single authentic deep, throaty F1 V8 engine synth (default "V8") featuring sub-bass cylinder rumble, twin-bank firing harmonics, soft-clip exhaust grit, off-throttle burble, and zero post-race static.'},
-  {tag:'UI',t:'Fixed-Box Zero-Scroll Step Menu Flow & Full Event Mode',d:'Refactored pre-race flow on PC & mobile landscape into zero-scroll fixed boxes: Main Menu → Circuit → Team & Driver → Race Setting → Race Briefing. Separated Practice, Qualifying, and Race (no forced Practice in Race), plus added Full Event (Practice + Qualifying + Race).'},
-  {tag:'VISUALS',t:'Broadcast Driver Portraits & Animated 3D Beside-Car Showcase',d:'Replaced stick-figure driver icons with rim-lit F1 broadcast driver cards and added a Blender-proportioned articulated 3D driver posing beside the selected team car with unique animations per driver.'},
-  {tag:'PHYSICS',t:'Planted F1 Grip Physics & Active Pit Lane Entry Gate',d:'Reduced excessive cornering/braking drift via stronger ground-effect lateral grip, grip-bounded yaw authority, and braking yaw-stability. Added solid concrete pit wall collision (no mid-straight cut-ins) plus an active FIA race-start pit entry gate.'},
-  {tag:'CAMERA',t:'Dynamic Multi-Car Menu Highlight Director & Clean Sightlines',d:'Menu highlight camera now hunts live wheel-to-wheel overtake battles and cycles dynamically across random cars instead of locking onto one driver. In-race 3D driver name tags hide on cars behind you, and side scoreboard displays crisp 3-letter codes (VER, NOR, HAM, LEC).'},
-  {tag:'UI',t:'Tabbed & Collapsible What\'s New Patch History',d:'Upgraded What\'s New modal with Current (v1.4.0) vs Previous (v1.3.0 & earlier) tabs and collapsible dropdown items per fix/feature.'}
+ {ver:'1.4.1',status:'',title:'Marina Bay Night Street Circuit Remake',notes:[
+  'Rebuilt Marina Bay (Singapore) with all 19 corners, left-side pit lane, concrete barriers, catch-fences, floodlights, Singapore Flyer, Merlion, and city skyline',
+  'Upgraded broadcast driver helmet portraits and the 3D driver standing beside the car in team selection'
  ]},
- {ver:'1.3.0',label:'Previous · v1.3.0',sub:'All-9-Circuit Realism & Cleanup, Race Lengths, Timed Practice, AI Pits & Fireworks',items:[
-  {tag:'FIX',t:'All-9-Circuit Geometry, Corner, Barrier & Sand Cleanup',d:'Audited and fixed every circuit (Monaco Fairmont/Mirabeau/Tunnel, Silverstone Loop, Spa Bus Stop & La Source, Bahrain T1/T10, Monza Lesmo, Marina Bay T10, Imola chicane, Sepang & Jeddah): smoothed sharp corner kinks, added per-side dynamic safe barriers & catch-fences, and cleared all encroaching sand/gravel traps, embankments, and trackside props off the racing surface.'},
-  {tag:'NEW',t:'Race Length Modes & Instant Skip to Race',d:'Choose Very Short (3), Short (5), Half Full (15), or Full (30 laps). Practice is lap-free with a live session timer (~5m Short / ~10m Full) and a 1-click Skip to Race button anytime.'},
-  {tag:'PHYSICS',t:'Recalibrated Tyres & AI Pit Stop Strategy',d:'Soft lasts ~5–10 laps, Medium ~10–15 laps, Hard ~15–20 laps. AI teams execute multi-stop strategies, pit for worn tyres or wing damage, and fit compounds for remaining laps.'},
-  {tag:'FIX',t:'Precision Steering & Larger Controls / Minimap',d:'Removed worn-tyre steering wobble and assist sign-flip—Left always steers left and Right always steers right. Enlarged minimap on PC & Mobile and oversized mobile touch pads.'},
-  {tag:'PIT',t:'80 km/h Pit Compound Popup & Warning Banners',d:'Entering pit autopilot opens a 4-second tyre compound selector with team recommendation auto-fallback, paired with a bold 80 km/h Pit Limiter badge and amber hazard banners.'},
-  {tag:'VISUALS',t:'Authentic Real-World 3D Circuits, Fireworks & Graphics',d:'Rebuilt all 9 F1 circuits with authentic landmarks: pitch-dark floodlit Marina Bay skyscraper canyon + Sands/Flyer, Monaco Riviera + harbour yachts, Monza banked oval, Silverstone Wing, Bahrain Sakhir Tower, Victory Outro fireworks & scalable Graphics presets.'}
+ {ver:'1.4.0',status:'',title:'120 FPS Support, Deep V8 Sound & Zero-Scroll Menus',notes:[
+  'Added up to 120 FPS frame-rate target, Practice / Qualifying / Race / Full Event modes, and planted F1 cornering grip',
+  'Added new deep F1 V8 engine audio, active pit-entry start gate, and dynamic multi-car menu camera'
  ]},
- {ver:'1.2.x',label:'Earlier · v1.2.x',sub:'Cross-Network Multiplayer, Rock Soundtrack & Standardized Defaults',items:[
-  {tag:'FIX',t:'Multiplayer STUN/TURN Relay & Invite Links (v1.2.3)',d:'Added STUN + public TURN relay servers, PeerJS JSON DataChannel reliability, and 1-click ?join=CODE invite links for PC ↔ Mobile cross-play.'},
-  {tag:'AUDIO',t:'Custom Rock Soundtrack & Pro Tyre Selection Cards (v1.2.2)',d:'Integrated uploaded rock intro/selection/outro soundtrack with zero post-race static and color-coded tyre compound cards.'}
+ {ver:'1.3.0',status:'',title:'All 9 Circuits Realism, Race Lengths & AI Pit Strategy',notes:[
+  'Added Very Short (3), Short (5), Half Full (15), and Full (30 lap) race lengths plus timed Practice with Skip to Race',
+  'Added Soft/Medium/Hard tyre wear, 4-second pit stop tyre selector, AI pit stops, and post-race victory fireworks'
+ ]},
+ {ver:'1.2.x',status:'',title:'Online Multiplayer & Custom Soundtrack',notes:[
+  'Added 8-player online rooms with room invite links and AI grid fill for PC & Mobile cross-play',
+  'Added custom rock menu/victory soundtrack and clearer button press feedback'
+ ]},
+ {ver:'1.0',status:'',title:'First Release',notes:[
+  'Initial 3D WebGL Formula racing launch on PC and Mobile Landscape with 9 circuits and 11 teams'
  ]}
 ];
-const PATCH_NOTES=PATCH_HISTORY[0].items;
+const PATCH_NOTES=PATCH_HISTORY[0].notes;
 ['Italy','United Kingdom','United Kingdom','Germany / UK','United Kingdom','France','United Kingdom','Italy','USA','Germany','USA'].forEach((c,i)=>TEAMS[i].co=c);
 const ROSTERS={
  2026:[
