@@ -4,12 +4,28 @@ All notable changes, bug fixes, visual upgrades, and feature patches for **Apex 
 
 ---
 
+## [v1.4.4] — Paddock Racing UI, Scrollable Updates, Post-Race Overlap Fix & Career Mode (F2 → F1)
+### Added & Upgraded
+- **Arcade Pro Main Menu Redesign (`index.html`, `mobile.html`, `src/core/base.css`, `src/core/engine.js`)**:
+  - Upgraded the Main Menu to an **Arcade Pro** motorsport layout: angled gold numbered left navigation rail (**01 Career Mode** with live badge, **02 Quick Race**, **03 Online Race**, **04 How to Play**, **05 Settings**, **06 Exit**), live 3D wheel-to-wheel race showcase in open center view, interactive bottom-right **Spotlight Context Card**, driver tag bar, and streamlined top-right controls (**Feedback**, **Updates v1.4.4**, **Fullscreen**, **Settings**).
+- **Career Mode — F2 to F1 Story Campaign & 9-Circuit GP Championship (`src/core/career.js`, `index.html`, `mobile.html`, `src/core/engine.js`)**:
+  - Added full persistent Career save (`apexgp3d.career.v1`) with driver name, racing number, F1 team contract, and **2nd driver teammate** pairing from `ROSTERS`.
+  - **6-Chapter Story Mode**: Start in **F2 Academy** (`Ch.1 Sepang`, `Ch.2 Monaco`), sign interactive contracts with animated Team HQ **Video Story Cutscenes** (`#storyModal` canvas with Team Principal, Driver & 2nd Driver portraits, animated contract signature, telemetry/press flashes & championship confetti), earn promotion to **F1** (`Ch.3 Silverstone`, `Ch.4 Marina Bay`, `Ch.5 Monza`), and fight for both **WDC & WCC titles** (`Ch.6 Bahrain Finale`).
+  - **Full 9-Circuit GP Championship & Live Standings**: Race every circuit in calendar order with your **2nd driver teammate racing on-track** beside you, scoring combined **WDC (Drivers)** and **WCC (Constructors)** points toward a Season Finale award ceremony.
+- **Scrollable Simple Updates Modal (`src/core/data.js`, `src/core/engine.js`, `src/core/base.css`)**:
+  - Simplified `PATCH_HISTORY` into clear plain-language notes per version and replaced tabbed dropdowns with one clean vertical scrollable version timeline (`v1.4.4 CURRENT` down to `v1.0`).
+- **Fixed Post-Race Settings & Modal Overlap Bug (`src/core/base.css`, `src/core/engine.js`)**:
+  - Added strict modal layer stacking (`syncModalStack()`, `closePeerModals()`, darker backdrop scrim, and `body.modal-over-res` auto-hide for `#res` / `#winBadge`) so opening **Settings**, **Updates**, **Feedback**, or **Story** after winning/finishing a race renders cleanly with zero overlap.
+- **v1.4.3 Privacy Enhancement Included**: Swapped Feedback endpoint in `FEEDBACK_CFG` / fallback to the anonymized FormSubmit token (`bc7ce6c0d06d9a80467360f958caec2b`).
+
+---
+
 ## [v1.4.3] — In-Game Player Feedback, Suggestions & Patch Newsletter Modal
 ### Added
 - **In-Game Feedback, Suggestions & Newsletter Modal (`index.html`, `mobile.html`, `src/core/base.css`, `src/core/data.js`, `src/core/engine.js`)**:
   - Added **`💬 Feedback`** quick button (`#qFb`), **`Feedback & Newsletter`** Main Menu entry (`#bFB`), and **`💬 Feedback`** button on Post-Race Results (`#rFb`).
   - Built zero-scroll responsive `#fbModal` across PC and Mobile Landscape / iPhone Safari with category tags (`Suggestion`, `Bug Report`, `Gameplay`, `Circuit / Visuals`, `Mobile / Browser`), 500-char message counter, optional driver tag & **Patch Newsletter Email opt-in**, and auto-attached diagnostics (version, PC/Mobile mode, viewport, circuit, avg FPS, browser UA).
-  - Wired direct in-game AJAX submission (`FormSubmit.co` → `izylionsgaming@gmail.com`) with 25s anti-spam cooldown (zero GitHub account required for players) plus a pre-filled **`GitHub Issue ↗`** fallback (`Izylions/Apex-Formula-GP/issues/new`), and guarded keyboard/`selectstart`/`touchmove` listeners for `TEXTAREA` + `INPUT` focus safety.
+  - Wired direct in-game AJAX submission (`FormSubmit.co` anonymized token endpoint) with 25s anti-spam cooldown (zero GitHub account required for players) plus a pre-filled **`GitHub Issue ↗`** fallback (`Izylions/Apex-Formula-GP/issues/new`), and guarded keyboard/`selectstart`/`touchmove` listeners for `TEXTAREA` + `INPUT` focus safety.
 - **What's New & Cache Busting (`src/core/data.js`, `index.html`, `mobile.html`, `CONTEXT_SYNC.md`)**: Bumped `APP_VER` and asset queries to `v1.4.3` with `Current · v1.4.3` tab above `v1.4.2`.
 
 ---

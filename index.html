@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Apex GP 3D"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#05080e"><link rel="manifest" href="manifest.json"><title>Apex GP 3D</title>
-<link rel="stylesheet" href="src/core/base.css?v=1.4.3">
+<link rel="stylesheet" href="src/core/base.css?v=1.4.4">
 <script>
 // Platform router: auto-detects PC vs Mobile/iPadOS Safari (supports ?mode=pc or ?mode=mobile override)
 (function(){
@@ -7,24 +7,45 @@
  var iPadOS=(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  var mob=q==='mobile'||(q!=='pc'&&(iPadOS||'ontouchstart' in window||navigator.maxTouchPoints>0||Math.min(innerWidth,innerHeight)<=600));
  window.__APEX_MODE=mob?'mobile':'pc';
- document.write('<link rel="stylesheet" href="src/'+(mob?'mobile/mobile.css':'pc/pc.css')+'?v=1.4.3">');
+ document.write('<link rel="stylesheet" href="src/'+(mob?'mobile/mobile.css':'pc/pc.css')+'?v=1.4.4">');
 })();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';document.head.appendChild(s)"></script></head><body>
 <canvas id="gl"></canvas><div id="fx"></div><div id="fade"></div><div id="err" onclick="this.style.display='none'"></div><div id="rot" class="glass" onclick="this.classList.add('hid')"><span>↻ Rotate to landscape for best racing view</span><button type="button" class="btn sm">OK</button></div><div id="iosFsTip" class="glass" onclick="this.classList.remove('on')"><span>📱 iPhone Safari: Immersive view active · Tap <b>Share ⬆ → Add to Home Screen</b> for true edge-to-edge fullscreen</span><button type="button" class="btn sm">OK</button></div>
-<div id="qb"><button class="qbtn" id="qFb" title="Send Feedback &amp; Suggestions">💬 Feedback</button><button class="qbtn" id="qN" title="What's New in v1.4.3">✨ What's New?<i class="ndot" id="nDot"></i></button><button class="qbtn" id="qF" title="Fullscreen">⛶</button><button class="qbtn" id="qS">⚙ Settings</button><button class="qbtn" id="qB">‹ Back</button><button class="qbtn" id="qM">✕ Exit</button></div>
+<div id="qb"><button class="qbtn" id="qFb" title="Send Feedback &amp; Newsletter">💬 Feedback</button><button class="qbtn" id="qN" title="Version Updates">✨ Updates v1.4.4<i class="ndot" id="nDot"></i></button><button class="qbtn" id="qF" title="Fullscreen">⛶</button><button class="qbtn" id="qS">⚙ Settings</button><button class="qbtn" id="qB">‹ Back</button><button class="qbtn" id="qM">✕ Exit</button></div>
 
-<!-- Step 0: Main Menu -->
-<div class="scr" id="s_main"><div id="nav" class="glass-menu"><div class="logo">APEX<span>GP</span> <small style="font-size:11px;font-style:normal;letter-spacing:1px;opacity:.65;vertical-align:middle">v1.4.3</small></div>
-<button class="mi" id="bSP" data-d="Choose circuit, team, driver and session mode (Race, Practice, Qualifying or Full Event).">Single Player</button>
-<button class="mi" id="bMP" data-d="Host a 4-letter room or join a friend's code for a peer-to-peer online race.">Multiplayer</button>
-<div class="sep"></div>
-<button class="mi s2" id="bHT" data-d="Auto-DRS, ERS boost, pit stops, pit entry gate and F1 tyre grip explained.">How To Play</button>
-<button class="mi s2" id="bST" data-d="120 FPS pacing, V8 audio, controls, graphics and camera field of view.">Settings</button>
-<button class="mi s2" id="bFB" data-d="Send gameplay suggestions, report bugs, or join the Apex GP patch newsletter.">Feedback &amp; Newsletter</button>
-<button class="mi s2" id="bEX" data-d="Close the game.">Exit</button>
-<div id="nd"></div></div></div>
+<!-- Step 0: Arcade Pro Main Menu (Live 3D Racing Background) -->
+<div class="scr" id="s_main">
+<div id="nav" class="ap-menu">
+<div class="ap-prof"><span class="ap-init" id="drvInit">DR</span><div class="ap-pmeta"><b id="drvName">DRIVER_01</b><small>CAREER · <span id="crBadge">NEW</span></small></div></div>
+<div class="ap-brand"><div class="ap-logo"><span class="ap-tri">▲</span> APEX<span>GP</span></div><div class="ap-sub">FORMULA CHAMPIONSHIP</div></div>
+<div class="ap-rail">
+<button type="button" class="mi ap-item sel" id="bCR" data-eye="CAREER MODE" data-tit="F2 → F1 CAREER" data-d="Sign F2 &amp; F1 contracts with your Team Principal, pair with your 2nd driver, and win the 9-Circuit WDC &amp; WCC titles." data-tags="Story · F2→F1,9-Circuit GP" data-cta="ENTER CAREER ›"><span class="ap-num">01</span><span class="ap-lbl">Career Mode</span><span class="ap-ch">›</span></button>
+<button type="button" class="mi ap-item" id="bSP" data-eye="SINGLE PLAYER" data-tit="QUICK RACE" data-d="Pick any of the 9 circuits, team, driver, race length and session mode (Race, Practice, Quali, Full Event)." data-tags="9 Circuits,Custom Grid" data-cta="SELECT CIRCUIT ›"><span class="ap-num">02</span><span class="ap-lbl">Quick Race</span><span class="ap-ch">›</span></button>
+<button type="button" class="mi ap-item" id="bMP" data-eye="MULTIPLAYER" data-tit="ONLINE GP" data-d="Host a 4-letter room or join a code for cross-platform PC &amp; Mobile online racing with AI grid fill." data-tags="Up to 8 Players,Cross-Play" data-cta="OPEN LOBBY ›"><span class="ap-num">03</span><span class="ap-lbl">Online Race</span><span class="ap-ch">›</span></button>
+<button type="button" class="mi ap-item" id="bHT" data-eye="RACE GUIDE" data-tit="HOW TO PLAY" data-d="Learn Auto-DRS zones, ERS overtake battery, 80 km/h 2-lane pit stops, and Soft/Medium/Hard tyre strategy." data-tags="Controls,Pit Strategy" data-cta="VIEW GUIDE ›"><span class="ap-num">04</span><span class="ap-lbl">How to Play</span><span class="ap-ch">›</span></button>
+<button type="button" class="mi ap-item" id="bST" data-eye="SYSTEM" data-tit="SETTINGS" data-d="Tune 60–120 FPS pacing, graphics reflections, V8 sound levels, steering sensitivity and assists." data-tags="Graphics · FPS,V8 Audio" data-cta="OPEN SETTINGS ›"><span class="ap-num">05</span><span class="ap-lbl">Settings</span><span class="ap-ch">›</span></button>
+<button type="button" class="mi ap-item" id="bEX" data-eye="SESSION" data-tit="EXIT GAME" data-d="Close your current paddock session and return safely." data-tags="Exit" data-cta="EXIT SESSION ›"><span class="ap-num">06</span><span class="ap-lbl">Exit</span><span class="ap-ch">›</span></button>
+</div>
+<div id="nd" style="display:none"></div>
+</div>
+<div id="spotCard" class="ap-spot glass">
+<span class="ap-eye" id="spotEye">CAREER MODE</span>
+<h3 id="spotTit">F2 → F1 CAREER</h3>
+<p id="spotDesc">Sign F2 &amp; F1 contracts with your Team Principal, pair with your 2nd driver, and win the 9-Circuit WDC &amp; WCC titles.</p>
+<div class="ap-tags" id="spotTags"><span>Story · F2→F1</span><span>9-Circuit GP</span></div>
+<button type="button" class="btn ap-go" id="spotGo">ENTER CAREER ›</button>
+</div>
+<div class="ap-foot"><span><kbd>↑↓</kbd> Navigate · <kbd>Enter</kbd> Select · 🎧 Sound ON for V8</span><span class="ap-live" id="apLive">LIVE · SEPANG · v1.4.4</span></div>
+</div>
+
+<!-- Career Mode Hub (Story F2->F1, 9-Circuit GP & WDC/WCC Standings) -->
+<div class="scr" id="s_career"><div class="pg glass pad fxbox cr-box">
+<div class="fhead"><div><h2>🏆 Career Paddock</h2><p class="sub">F2 Academy → Formula 1 World Championship</p></div><div class="cr-meta" id="crMeta"></div></div>
+<div class="chips cr-tabs" id="crTabs"></div>
+<div id="crBody" class="fbody"></div>
+</div></div>
 
 <!-- Step 1: Circuit Selection (Fixed Zero-Scroll Box) -->
 <div class="scr" id="s_circuit"><div class="pg glass pad fxbox cir-box">
@@ -120,11 +141,14 @@
 <div id="t_h" hidden><div class="gr"><div class="gc"><b>📡 Auto-DRS</b><p>Inside a DRS zone and within 1.0 s of the car ahead, your rear flap opens by itself for extra top speed. It closes when you brake.</p></div><div class="gc"><b>⚡ ERS boost</b><p>Braking recharges the battery. Hold <span class="kc">Space</span> on a straight for a blue-trail power boost.</p></div><div class="gc"><b>🔧 2-Lane Pit Lane &amp; Team Boxes</b><p>Pit lane opens after Lap 1 via each circuit's pit entry chute (left after T18 on Marina Bay; right on standard circuits; blocked at race start). Autopilot cruises at 80 km/h in the Fast Travel Lane with a 4 s tyre selector, peels diagonally into your Team Pit Box for service, checks safe release traffic, then rejoins cleanly.</p></div><div class="gc"><b>🛞 Tyre endurance</b><p><span style="color:#ff2a2a">●</span> Soft (~5–10 laps) max grip. <span style="color:#ffd400">●</span> Medium (~10–15 laps) balanced. <span style="color:#f2f2f2">●</span> Hard (~15–20 laps) endurance.</p></div></div></div>
 <button class="btn sm go" id="sx">Done</button></div></div>
 
-<!-- Tabbed & Collapsible What's New Modal -->
-<div id="newsModal" class="modal" style="display:none"><div class="glass mc news-mc"><div class="nhdr"><div><h2>What's New in Apex GP <span class="nver">v1.4.3</span></h2><p class="sub" id="newsSub">In-Game Player Feedback, Suggestions &amp; Patch Newsletter Modal</p></div><button class="btn sm" id="nxTop">✕</button></div><div class="chips news-tabs" id="newsTabs"></div><div id="newsList"></div><button class="btn big go" id="nx">Got it — Let's Race!</button></div></div>
+<!-- Scrollable Updates Timeline Modal -->
+<div id="newsModal" class="modal" style="display:none"><div class="glass mc news-mc"><div class="nhdr"><div><h2>UPDATES</h2><p class="sub" id="newsSub">Current version: v1.4.4</p></div><button class="btn sm" id="nxTop">✕</button></div><div id="newsList" class="upd-scroll"></div><div class="upd-foot"><button class="btn big go" id="nx">Close</button></div></div></div>
+
+<!-- Career Animated Story Cutscene Modal -->
+<div id="storyModal" class="modal" style="display:none"><div class="glass mc story-mc"><div class="nhdr"><div><span class="st-spk" id="stSpk">TEAM PRINCIPAL</span><h2 id="stTitle">Career Story</h2></div><span class="st-step" id="stStep">1 / 3</span></div><div class="st-stage"><canvas id="storyCv" width="960" height="420"></canvas></div><div class="st-dlg"><p id="stSub"></p></div><div class="st-acts"><button type="button" class="btn sm on" id="stAuto">▶ Auto</button><button type="button" class="btn sm go" id="stAct" style="display:none">✍ Sign Contract</button><button type="button" class="btn sm go" id="stNext">Next ›</button><button type="button" class="btn sm" id="stSkip">Skip ››</button></div></div></div>
 
 <!-- In-Game Feedback, Suggestions & Newsletter Modal -->
-<div id="fbModal" class="modal" style="display:none"><div class="glass mc fb-mc"><div class="nhdr"><div><h2>💬 Feedback &amp; Newsletter <span class="nver">v1.4.3</span></h2><p class="sub">Send suggestions, report bugs, or subscribe for next patch updates</p></div><button class="btn sm" id="fbX">✕</button></div><div class="chips fb-cats" id="fbCats"><button type="button" class="btn sm on is-selected" data-c="Suggestion">💡 Suggestion</button><button type="button" class="btn sm" data-c="Bug Report">🐛 Bug</button><button type="button" class="btn sm" data-c="Gameplay">🏎 Gameplay</button><button type="button" class="btn sm" data-c="Circuit / Visuals">🗺 Circuit</button><button type="button" class="btn sm" data-c="Mobile / Browser">📱 Device</button></div><div class="fb-grid"><div class="fb-col"><label class="fb-lbl" for="fbMsg"><span>Your Feedback / Suggestion</span><small id="fbCnt">0/500</small></label><textarea id="fbMsg" maxlength="500" rows="4" placeholder="Tell admin what to add, improve, or fix in the next patch..."></textarea></div><div class="fb-col"><label class="fb-lbl" for="fbName"><span>Name / Driver Tag <small>(optional)</small></span></label><input type="text" id="fbName" maxlength="32" placeholder="e.g. MaxFan44"><label class="fb-lbl" for="fbMail"><span>Newsletter Email <small>(optional)</small></span></label><input type="email" id="fbMail" maxlength="80" placeholder="you@example.com"><label class="fb-chk"><input type="checkbox" id="fbNews" checked> Notify me about future Apex GP patches</label><label class="fb-chk"><input type="checkbox" id="fbDiag" checked> Attach version, circuit, device &amp; FPS</label></div></div><p id="fbSt" class="fb-st"></p><div class="fb-acts"><button type="button" class="btn big go" id="fbSend">📨 Send Feedback</button><button type="button" class="btn sm" id="fbGh" title="Open pre-filled GitHub Issue">GitHub Issue ↗</button></div></div></div>
+<div id="fbModal" class="modal" style="display:none"><div class="glass mc fb-mc"><div class="nhdr"><div><h2>💬 Feedback &amp; Newsletter <span class="nver">v1.4.4</span></h2><p class="sub">Send suggestions, report bugs, or subscribe for next patch updates</p></div><button class="btn sm" id="fbX">✕</button></div><div class="chips fb-cats" id="fbCats"><button type="button" class="btn sm on is-selected" data-c="Suggestion">💡 Suggestion</button><button type="button" class="btn sm" data-c="Bug Report">🐛 Bug</button><button type="button" class="btn sm" data-c="Gameplay">🏎 Gameplay</button><button type="button" class="btn sm" data-c="Circuit / Visuals">🗺 Circuit</button><button type="button" class="btn sm" data-c="Mobile / Browser">📱 Device</button></div><div class="fb-grid"><div class="fb-col"><label class="fb-lbl" for="fbMsg"><span>Your Feedback / Suggestion</span><small id="fbCnt">0/500</small></label><textarea id="fbMsg" maxlength="500" rows="4" placeholder="Tell admin what to add, improve, or fix in the next patch..."></textarea></div><div class="fb-col"><label class="fb-lbl" for="fbName"><span>Name / Driver Tag <small>(optional)</small></span></label><input type="text" id="fbName" maxlength="32" placeholder="e.g. MaxFan44"><label class="fb-lbl" for="fbMail"><span>Newsletter Email <small>(optional)</small></span></label><input type="email" id="fbMail" maxlength="80" placeholder="you@example.com"><label class="fb-chk"><input type="checkbox" id="fbNews" checked> Notify me about future Apex GP patches</label><label class="fb-chk"><input type="checkbox" id="fbDiag" checked> Attach version, circuit, device &amp; FPS</label></div></div><p id="fbSt" class="fb-st"></p><div class="fb-acts"><button type="button" class="btn big go" id="fbSend">📨 Send Feedback</button><button type="button" class="btn sm" id="fbGh" title="Open pre-filled GitHub Issue">GitHub Issue ↗</button></div></div></div>
 
 <!-- In-Race HUD -->
 <div id="hud"><div id="tower" class="glass"></div><div id="lapi" class="glass">LAP 1/3</div><button class="btn sm go" id="skipPrac" style="display:none">⏭ Skip to Race</button><div id="msg"></div><div id="pitLim" class="glass"><span class="pl-badge">80</span><div><b>PIT LIMITER ACTIVE</b><small>80 KM/H SPEED LIMIT</small></div></div><div id="pitPop" class="glass"><div class="pp-hdr"><b>🔧 PIT STOP TYRE CALL</b><span id="ppTm">4.0s</span></div><p class="pp-sub" id="ppSub">Auto-cruising at 80 km/h · Choose next compound</p><div class="pp-bar"><i id="ppBar"></i></div><div class="pp-grid" id="ppGrid"></div><button class="btn sm go" id="ppOk">Confirm Tyre Choice</button></div><div id="svc" class="glass"><b>PIT SERVICE</b><div class="sv"><i id="sv0"></i><i id="sv1"></i><i id="sv2"></i><i id="sv3"></i></div><span id="svt"></span><div class="bar"><i id="svb"></i></div></div><div id="lights" class="glass"><i></i><i></i><i></i><i></i><i></i></div>
@@ -133,9 +157,10 @@
 <canvas id="mm" width="240" height="240"></canvas><button class="btn sm" id="lnb">Line: Corners (L)</button><button class="btn sm" id="camb">Cam: Close 3P (C)</button><button class="btn sm" id="tgl">Touch pad</button><div id="hint" class="glass">Click the game once, then: <b>W/↑</b> gas · <b>S/↓</b> brake · <b>A D/← →</b> steer · <b>Space</b> boost · <b>C</b> camera · <b>L</b> line</div><button class="btn sm" id="pbtn">⏸ Menu</button></div>
 <div id="pm" class="modal" style="display:none"><div class="glass pad" style="width:min(360px,90vw)"><h2>Paused</h2><button class="btn big" id="pr">Resume</button><button class="btn big go" id="pSkip" style="display:none">⏭ Skip Practice → Next</button><button class="btn big" id="pEnd" style="display:none">End Practice &amp; View Results</button><button class="btn big" id="pc">Camera</button><button class="btn big" id="ps">Settings</button><button class="btn big" id="pq">Quit to main menu</button></div></div>
 <div id="res" class="modal" style="display:none"><div class="glass mc" id="resin"></div></div><div id="winBadge"><div><b id="wbName"></b><span id="wbSub">CELEBRATION OUTLAP · LIVE</span></div></div><div id="netDbg"></div>
-<!-- Modular load order: core/data -> core/world -> platform adapter (pc or mobile) -> core/engine -->
-<script src="src/core/data.js?v=1.4.3"></script>
-<script src="src/core/world.js?v=1.4.3"></script>
-<script>document.write('<script src="src/'+(window.__APEX_MODE==='mobile'?'mobile/mobile.js':'pc/pc.js')+'?v=1.4.3"><\/script>');</script>
-<script src="src/core/engine.js?v=1.4.3"></script>
+<!-- Modular load order: core/data -> core/career -> core/world -> platform adapter (pc or mobile) -> core/engine -->
+<script src="src/core/data.js?v=1.4.4"></script>
+<script src="src/core/career.js?v=1.4.4"></script>
+<script src="src/core/world.js?v=1.4.4"></script>
+<script>document.write('<script src="src/'+(window.__APEX_MODE==='mobile'?'mobile/mobile.js':'pc/pc.js')+'?v=1.4.4"><\/script>');</script>
+<script src="src/core/engine.js?v=1.4.4"></script>
 </body></html>
