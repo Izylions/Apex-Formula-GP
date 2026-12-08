@@ -1,43 +1,54 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Apex GP 3D"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#05080e"><link rel="manifest" href="manifest.json"><title>Apex GP 3D</title>
-<link rel="stylesheet" href="src/core/base.css?v=1.4.4">
+<link rel="stylesheet" href="src/core/base.css?v=1.4.5">
 <script>
 // Platform router: auto-detects PC vs Mobile/iPadOS Safari (supports ?mode=pc or ?mode=mobile override)
 (function(){
  var q=new URLSearchParams(location.search).get('mode');
  var iPadOS=(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
- var mob=q==='mobile'||(q!=='pc'&&(iPadOS||'ontouchstart' in window||navigator.maxTouchPoints>0||Math.min(innerWidth,innerHeight)<=600));
+ var coarse=window.matchMedia&&window.matchMedia('(pointer: coarse) and (hover: none)').matches;
+ var uaMob=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||'');
+ var mob=q==='mobile'||(q!=='pc'&&(iPadOS||uaMob||(coarse&&Math.min(innerWidth,innerHeight)<=900)));
  window.__APEX_MODE=mob?'mobile':'pc';
- document.write('<link rel="stylesheet" href="src/'+(mob?'mobile/mobile.css':'pc/pc.css')+'?v=1.4.4">');
+ document.write('<link rel="stylesheet" href="src/'+(mob?'mobile/mobile.css':'pc/pc.css')+'?v=1.4.5">');
 })();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';document.head.appendChild(s)"></script></head><body>
 <canvas id="gl"></canvas><div id="fx"></div><div id="fade"></div><div id="err" onclick="this.style.display='none'"></div><div id="rot" class="glass" onclick="this.classList.add('hid')"><span>↻ Rotate to landscape for best racing view</span><button type="button" class="btn sm">OK</button></div><div id="iosFsTip" class="glass" onclick="this.classList.remove('on')"><span>📱 iPhone Safari: Immersive view active · Tap <b>Share ⬆ → Add to Home Screen</b> for true edge-to-edge fullscreen</span><button type="button" class="btn sm">OK</button></div>
-<div id="qb"><button class="qbtn" id="qFb" title="Send Feedback &amp; Newsletter">💬 Feedback</button><button class="qbtn" id="qN" title="Version Updates">✨ Updates v1.4.4<i class="ndot" id="nDot"></i></button><button class="qbtn" id="qF" title="Fullscreen">⛶</button><button class="qbtn" id="qS">⚙ Settings</button><button class="qbtn" id="qB">‹ Back</button><button class="qbtn" id="qM">✕ Exit</button></div>
+<div id="topChrome"><div class="gl-brand"><svg class="gl-flag" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="6.5" height="6" fill="#111318"/><rect x="15" y="3" width="6.5" height="6" fill="#111318"/><rect x="8.5" y="9" width="6.5" height="6" fill="#111318"/><rect x="2" y="15" width="6.5" height="6" fill="#111318"/><rect x="15" y="15" width="6.5" height="6" fill="#111318"/></svg><span>APEX GP</span></div></div>
+<div id="qb"><button class="qbtn" id="qN" title="Version Updates">✨ Updates v1.4.5<i class="ndot" id="nDot"></i></button><button class="qbtn" id="qFb" title="Send Feedback &amp; Newsletter">💬 Feedback</button><button class="qbtn" id="qF" title="Fullscreen">⛶</button><button class="qbtn" id="qS">⚙ Settings</button><button class="qbtn" id="qB">‹ Back</button><button class="qbtn" id="qM">✕ Exit</button><button class="qbtn qauth" id="qAuth" title="Account &amp; Career Save">👤 Login</button></div>
 
-<!-- Step 0: Arcade Pro Main Menu (Live 3D Racing Background) -->
+<!-- Step 0: Grid Lights Editorial Main Menu (Live 3D Racing Background) -->
 <div class="scr" id="s_main">
-<div id="nav" class="ap-menu">
-<div class="ap-prof"><span class="ap-init" id="drvInit">DR</span><div class="ap-pmeta"><b id="drvName">DRIVER_01</b><small>CAREER · <span id="crBadge">NEW</span></small></div></div>
-<div class="ap-brand"><div class="ap-logo"><span class="ap-tri">▲</span> APEX<span>GP</span></div><div class="ap-sub">FORMULA CHAMPIONSHIP</div></div>
-<div class="ap-rail">
-<button type="button" class="mi ap-item sel" id="bCR" data-eye="CAREER MODE" data-tit="F2 → F1 CAREER" data-d="Sign F2 &amp; F1 contracts with your Team Principal, pair with your 2nd driver, and win the 9-Circuit WDC &amp; WCC titles." data-tags="Story · F2→F1,9-Circuit GP" data-cta="ENTER CAREER ›"><span class="ap-num">01</span><span class="ap-lbl">Career Mode</span><span class="ap-ch">›</span></button>
-<button type="button" class="mi ap-item" id="bSP" data-eye="SINGLE PLAYER" data-tit="QUICK RACE" data-d="Pick any of the 9 circuits, team, driver, race length and session mode (Race, Practice, Quali, Full Event)." data-tags="9 Circuits,Custom Grid" data-cta="SELECT CIRCUIT ›"><span class="ap-num">02</span><span class="ap-lbl">Quick Race</span><span class="ap-ch">›</span></button>
-<button type="button" class="mi ap-item" id="bMP" data-eye="MULTIPLAYER" data-tit="ONLINE GP" data-d="Host a 4-letter room or join a code for cross-platform PC &amp; Mobile online racing with AI grid fill." data-tags="Up to 8 Players,Cross-Play" data-cta="OPEN LOBBY ›"><span class="ap-num">03</span><span class="ap-lbl">Online Race</span><span class="ap-ch">›</span></button>
-<button type="button" class="mi ap-item" id="bHT" data-eye="RACE GUIDE" data-tit="HOW TO PLAY" data-d="Learn Auto-DRS zones, ERS overtake battery, 80 km/h 2-lane pit stops, and Soft/Medium/Hard tyre strategy." data-tags="Controls,Pit Strategy" data-cta="VIEW GUIDE ›"><span class="ap-num">04</span><span class="ap-lbl">How to Play</span><span class="ap-ch">›</span></button>
-<button type="button" class="mi ap-item" id="bST" data-eye="SYSTEM" data-tit="SETTINGS" data-d="Tune 60–120 FPS pacing, graphics reflections, V8 sound levels, steering sensitivity and assists." data-tags="Graphics · FPS,V8 Audio" data-cta="OPEN SETTINGS ›"><span class="ap-num">05</span><span class="ap-lbl">Settings</span><span class="ap-ch">›</span></button>
-<button type="button" class="mi ap-item" id="bEX" data-eye="SESSION" data-tit="EXIT GAME" data-d="Close your current paddock session and return safely." data-tags="Exit" data-cta="EXIT SESSION ›"><span class="ap-num">06</span><span class="ap-lbl">Exit</span><span class="ap-ch">›</span></button>
+<div id="nav" class="ap-menu gl-menu">
+<div class="gl-sec">MAIN MENU</div>
+<div class="ap-rail gl-rail">
+<button type="button" class="mi ap-item gl-pill sel" id="bCR" data-eye="CAREER MODE" data-tit="F2 → F1 CAREER" data-d="Sign F2 &amp; F1 contracts with your Team Principal, pair with your 2nd driver, and win the 9-Circuit WDC &amp; WCC titles." data-tags="Story · F2→F1,9-Circuit GP" data-cta="ENTER CAREER ›"><span class="gl-ic"><svg viewBox="0 0 24 24"><path d="M7 4h10v3a5 5 0 0 1-10 0V4Zm-3 1h3v2a3 3 0 0 1-3-2Zm16 0h-3v2a3 3 0 0 0 3-2ZM10 12h4v3h-4v-3Zm-2 5h8v2H8v-2Z" fill="currentColor"/></svg></span><span class="gl-txt"><b class="ap-lbl">CAREER</b><small>Build a team, chase the title</small></span><span class="ap-ch">→</span></button>
+<button type="button" class="mi ap-item gl-pill" id="bMP" data-eye="MULTIPLAYER" data-tit="ONLINE GP" data-d="Host a 4-letter room or join a code for cross-platform PC &amp; Mobile online racing with AI grid fill." data-tags="Up to 8 Players,Cross-Play" data-cta="OPEN LOBBY ›"><span class="gl-ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.2a14 14 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8ZM12 4.1c.9 1.1 1.6 2.4 2 3.9h-4c.4-1.5 1.1-2.8 2-3.9ZM4.3 14a8.1 8.1 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.2c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16Zm3.2-8H5.1a8 8 0 0 1 4.6-3.6A14 14 0 0 0 8.3 8Zm3.7 11.9c-.9-1.1-1.6-2.4-2-3.9h4c-.4 1.5-1.1 2.8-2 3.9Zm2.3-5.9H9.7a14 14 0 0 1 0-4h4.6a14 14 0 0 1 0 4Zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h3.2a8 8 0 0 1-4.6 3.6Zm1.7-5.6a16 16 0 0 0 0-4h3.4a8.1 8.1 0 0 1 0 4h-3.4Z" fill="currentColor"/></svg></span><span class="gl-txt"><b class="ap-lbl">MULTIPLAYER</b><small>Race the world online</small></span><span class="ap-ch">→</span></button>
+<button type="button" class="mi ap-item gl-pill" id="bSP" data-eye="SINGLE PLAYER" data-tit="QUICK RACE" data-d="Pick any of the 9 circuits, team, driver, race length and session mode (Race, Practice, Quali, Full Event)." data-tags="9 Circuits,Custom Grid" data-cta="SELECT CIRCUIT ›"><span class="gl-ic"><svg viewBox="0 0 24 24"><path d="M5 3h2v18H5V3Zm3 1h11l-2.5 5L19 14H8V4Z" fill="currentColor"/></svg></span><span class="gl-txt"><b class="ap-lbl">QUICK RACE</b><small>Pick a track and go</small></span><span class="ap-ch">→</span></button>
+<button type="button" class="mi ap-item gl-pill" id="bCU" data-eye="GARAGE STUDIO" data-tit="CUSTOMISE" data-d="Paint your own custom F1 livery, accent wings, rim finish, helmet shell, and race number (#1–#99) with live 3D preview." data-tags="3D Livery,Helmet &amp; #Number" data-cta="OPEN STUDIO ›"><span class="gl-ic"><svg viewBox="0 0 24 24"><path d="M18.4 3.6a2.1 2.1 0 0 1 3 3L11.7 16.3l-4.2 1.2 1.2-4.2L18.4 3.6ZM6 16.5c-1.7 0-3 1.3-3 3 0 .8-.5 1.5-1 1.5h4.5c2 0 3.5-1.6 3.5-3.5 0-.6-.2-1-.5-1H6Z" fill="currentColor"/></svg></span><span class="gl-txt"><b class="ap-lbl">CUSTOMISE</b><small>Livery, helmet and number</small></span><span class="ap-ch">→</span></button>
+<button type="button" class="mi ap-item gl-pill" id="bST" data-eye="SYSTEM" data-tit="SETTINGS" data-d="Tune 60–120 FPS pacing, graphics reflections, V6 hybrid audio, damage, Safety Car rules and assists." data-tags="Graphics · FPS,Damage &amp; SC" data-cta="OPEN SETTINGS ›"><span class="gl-ic"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm9 3h-2.1a7.1 7.1 0 0 0-.8-1.9l1.5-1.5-1.4-1.4-1.5 1.5a7.1 7.1 0 0 0-1.9-.8V4.8h-2v2.1a7.1 7.1 0 0 0-1.9.8L7.4 6.2 6 7.6l1.5 1.5a7.1 7.1 0 0 0-.8 1.9H4.6v2h2.1c.2.7.4 1.3.8 1.9L6 16.4l1.4 1.4 1.5-1.5c.6.4 1.2.6 1.9.8v2.1h2v-2.1c.7-.2 1.3-.4 1.9-.8l1.5 1.5 1.4-1.4-1.5-1.5c.4-.6.6-1.2.8-1.9H21v-2Z" fill="currentColor"/></svg></span><span class="gl-txt"><b class="ap-lbl">SETTINGS</b><small>Controls, video and audio</small></span><span class="ap-ch">→</span></button>
+<button type="button" class="mi ap-item gl-pill" id="bHT" data-eye="RACE GUIDE" data-tit="HOW TO PLAY" data-d="Learn Auto-DRS zones, ERS overtake battery, 80 km/h 2-lane pit stops, and Soft/Medium/Hard tyre strategy." data-tags="Controls,Pit Strategy" data-cta="VIEW GUIDE ›"><span class="gl-ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 15h-2v-2h2v2Zm1.8-6.4-.9.9c-.7.7-1.1 1.2-1.1 2.5h-2v-.5c0-1.1.4-2.1 1.1-2.8l1.2-1.2c.4-.4.6-.9.6-1.5a2 2 0 0 0-4 0h-2a4 4 0 0 1 8 0c0 .9-.4 1.7-.9 2.6Z" fill="currentColor"/></svg></span><span class="gl-txt"><b class="ap-lbl">HOW TO PLAY</b><small>Learn the racing line</small></span><span class="ap-ch">→</span></button>
 </div>
+<button type="button" class="ap-prof gl-dark-card gl-daily" id="dailyCard" title="Launch today's Daily Time Trial Challenge">
+<span class="gl-bar"></span>
+<div class="ap-pmeta"><small class="gl-kicker" id="dcKicker">DAILY CHALLENGE</small><b id="dcTitle">Beat 1:24.0 at Sepang</b></div>
+<span class="gl-badge" id="dcPts">+500</span>
+</button>
+<span style="display:none"><span id="drvInit">DR</span><b id="drvName">DRIVER_01</b><span id="crBadge">NEW</span><button id="bEX" type="button"></button></span>
 <div id="nd" style="display:none"></div>
 </div>
-<div id="spotCard" class="ap-spot glass">
-<span class="ap-eye" id="spotEye">CAREER MODE</span>
+<div id="spotCard" class="ap-spot gl-dark-card">
+<span class="gl-bar"></span>
+<div class="gl-spot-in">
+<div class="gl-spot-top"><span class="ap-eye" id="spotEye">NOW SHOWING · LIVE 3D</span><span class="ap-live" id="apLive">LIVE · SEPANG · v1.4.5</span></div>
 <h3 id="spotTit">F2 → F1 CAREER</h3>
 <p id="spotDesc">Sign F2 &amp; F1 contracts with your Team Principal, pair with your 2nd driver, and win the 9-Circuit WDC &amp; WCC titles.</p>
-<div class="ap-tags" id="spotTags"><span>Story · F2→F1</span><span>9-Circuit GP</span></div>
-<button type="button" class="btn ap-go" id="spotGo">ENTER CAREER ›</button>
+<div class="gl-spot-ft"><div class="ap-tags" id="spotTags"><span>Story · F2→F1</span><span>9-Circuit GP</span></div><button type="button" class="btn ap-go" id="spotGo">ENTER CAREER ›</button></div>
 </div>
-<div class="ap-foot"><span><kbd>↑↓</kbd> Navigate · <kbd>Enter</kbd> Select · 🎧 Sound ON for V8</span><span class="ap-live" id="apLive">LIVE · SEPANG · v1.4.4</span></div>
+</div>
+<div class="ap-foot"><span>v1.4.5 · © 2026 APEX FORMULA GP</span><div class="ap-dots" id="apDots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div><span class="gl-keys"><kbd>↑↓</kbd> Navigate · <kbd>Enter</kbd> Select</span></div>
 </div>
 
 <!-- Career Mode Hub (Story F2->F1, 9-Circuit GP & WDC/WCC Standings) -->
@@ -69,6 +80,21 @@
 <div class="ffoot"><button class="btn big go" id="dOk">Next: Race Setting ›</button></div>
 </div></div>
 
+<!-- Step 2b: Customise 3D Livery, Helmet & Number Studio -->
+<div class="scr" id="s_custom"><div class="pg glass pad fxbox drv-box cus-box">
+<div class="fhead"><div><h2>🎨 Customise Studio</h2><p class="sub">Personalise your F1 livery, helmet shell, wheel rims &amp; race number</p></div></div>
+<div class="fbody cus-body">
+<div class="ar cus-tog"><span>Apply custom livery in races</span><div class="chips" id="cusOnBar"><button type="button" class="btn sm" id="cusOff">Team Official</button><button type="button" class="btn sm on" id="cusOn">Custom Livery</button></div></div>
+<h4>Primary Body Paint</h4><div class="sw-grid" id="swBody"></div>
+<h4>Aero &amp; Wing Accent</h4><div class="sw-grid" id="swAcc"></div>
+<h4>Driver Helmet Shell</h4><div class="sw-grid" id="swHelm"></div>
+<h4>Wheel Rim Finish</h4><div class="sw-grid" id="swRim"></div>
+<h4>Race Number (#1 – #99)</h4>
+<div class="ar cus-num"><span>Car &amp; Driver Number</span><div class="chips"><button type="button" class="btn sm" id="numDec">−</button><b id="cusNumVal">#44</b><button type="button" class="btn sm" id="numInc">+</button></div></div>
+</div>
+<div class="ffoot" style="display:flex;gap:8px"><button type="button" class="btn big" id="cusReset">Reset</button><button type="button" class="btn big go" id="cusDone" style="flex:1">✓ Save &amp; Back to Menu</button></div>
+</div></div>
+
 <!-- Step 3: Race Setting (Fixed 2-Column Zero-Scroll Box: Session, Length, Tyre, Difficulty & Assists) -->
 <div class="scr" id="s_rset"><div class="pg glass pad fxbox rset-box">
 <div class="stepbar"><span class="st done">1 Circuit</span><span class="st done">2 Team &amp; Driver</span><span class="st on">3 Race Setting</span><span class="st">4 Briefing</span></div>
@@ -86,6 +112,8 @@
 <div class="ar"><span>Braking assist</span><div class="chips" data-k="ba" id="bar2"></div></div>
 <div class="ar"><span>Racing line (L)</span><div class="chips" data-k="ln" id="lnr"></div></div>
 <div class="ar"><span>ERS auto boost</span><div class="chips" data-k="ea" id="ear"></div></div>
+<div class="ar"><span>Collision damage</span><div class="chips" data-k="dmg" id="dmgr"></div></div>
+<div class="ar"><span>Safety Car &amp; FIA flags</span><div class="chips" data-k="scMode" id="scr"></div></div>
 </div>
 </div>
 <div class="ffoot"><button class="btn big go" id="rsNext">Next: Race Briefing ›</button></div>
@@ -131,36 +159,127 @@
 <div class="scr" id="s_lobby"><div class="pg glass pad fxbox mp-box"><h2>Lobby</h2><div class="chips" style="align-items:center;justify-content:space-between;margin:6px 0"><p id="lcode" class="sub" style="margin:0"></p><button class="btn sm" id="cpLink" style="display:none">📋 Copy Invite Link</button></div><div id="lob" class="fbody" style="overflow-y:auto"></div><p id="linfo" class="sub"></p><div class="ffoot"><button class="btn big go" id="gomp" style="display:none">Start Race</button></div></div></div>
 <div class="scr" id="s_exit"><div class="pg glass pad fxbox mp-box"><h2>Thanks for racing!</h2><p>You can close this tab now.</p><div class="ffoot"><button class="btn sm" id="xb">Back to menu</button></div></div></div>
 
-<!-- Settings Modal -->
-<div id="set" class="modal" style="display:none"><div class="glass mc">
-<div class="tabs"><button class="btn sm on" data-t="c">Controls</button><button class="btn sm" data-t="a">Audio</button><button class="btn sm" data-t="g">Graphics</button><button class="btn sm" data-t="h">How to Play</button></div>
-<div id="t_c"><p><span class="kc">W</span><span class="kc">↑</span> Accelerate &nbsp; <span class="kc">S</span><span class="kc">↓</span> Brake / reverse</p><p><span class="kc">A</span><span class="kc">D</span><span class="kc">←</span><span class="kc">→</span> Steer</p><p><span class="kc">Space</span> Hold for ERS boost &nbsp; <span class="kc">C</span> Camera &nbsp; <span class="kc">P</span>/<span class="kc">Esc</span> Pause &nbsp; <span class="kc">1</span><span class="kc">2</span><span class="kc">3</span> Next pit tyre &nbsp; <span class="kc">M</span> Mute &nbsp; <span class="kc">L</span> Racing line</p>
-<label class="s">Steering sensitivity <b id="v_st">1.0</b><input type="range" id="s_st" min="0.5" max="1.5" step="0.05" value="1"></label><label class="s">Touch button size <b id="v_bsz">1.15x</b><input type="range" id="s_bsz" min="0.8" max="1.4" step="0.05" value="1.15"></label><label class="s"><input type="checkbox" id="s_dbg"> Network / FPS debug HUD (F3)</label><h4>Season, difficulty &amp; assists</h4><div class="ar"><span>F1 Season Roster</span><div class="chips" data-k="yr" id="yrc"></div></div><div class="ar"><span>AI Difficulty</span><div class="chips" data-k="diff" id="diffc"></div></div><div class="ar"><span>Steering assist</span><div class="chips" data-k="sa" id="sac"></div></div><div class="ar"><span>Braking assist</span><div class="chips" data-k="ba" id="bac"></div></div><div class="ar"><span>Racing line <span class="kc">L</span></span><div class="chips" data-k="ln" id="lnc"></div></div><div class="ar"><span>ERS assist (auto boost)</span><div class="chips" data-k="ea" id="eac"></div></div></div>
-<div id="t_a" hidden><div class="ar"><span>Engine sound</span><div class="chips"><span class="btn sm on is-selected" style="cursor:default">V8 · Authentic Deep F1 V8</span></div></div><label class="s">Engine volume<input type="range" id="s_ev" min="0" max="1" step="0.05" value="0.7"></label><label class="s">SFX / Music volume<input type="range" id="s_sv" min="0" max="1" step="0.05" value="0.7"></label><label class="s"><input type="checkbox" id="s_mus" checked> Intro / Outro music</label><label class="s"><input type="checkbox" id="s_mu"> Mute all sound</label></div>
-<div id="t_g" hidden><h4>Performance / FPS Preset</h4><div class="chips" id="gfxc"><button class="btn sm" id="gMax" data-g="maxfps">Max FPS</button><button class="btn sm on" id="gBal" data-g="balanced">Balanced</button><button class="btn sm" id="gUlt" data-g="ultra">Ultra</button></div><div class="ar"><span>Frame rate target</span><div class="chips" id="fpsc"><button class="btn sm on" data-fps="120">Auto / 120 FPS</button><button class="btn sm" data-fps="90">90 FPS</button><button class="btn sm" data-fps="60">60 FPS</button></div></div><div class="ar"><span>Shadows quality</span><div class="chips" id="shqc"><button class="btn sm" data-sh="off">Off</button><button class="btn sm" data-sh="low">Low</button><button class="btn sm on" data-sh="high">High</button></div></div><label class="s"><input type="checkbox" id="s_rt" checked> Ray-Traced Reflections &amp; Advanced Lighting</label><label class="s">HD Resolution Scale <b id="v_res">1.00x (HD)</b><input type="range" id="s_res" min="0.6" max="1.5" step="0.05" value="1"></label><div class="ar"><span>Scenery &amp; Track detail</span><div class="chips"><button class="btn sm" id="dl">Low</button><button class="btn sm on" id="dh">High</button></div></div><label class="s">Camera FOV <b id="v_fov">75</b><input type="range" id="s_fov" min="60" max="100" step="1" value="75"></label></div>
-<div id="t_h" hidden><div class="gr"><div class="gc"><b>📡 Auto-DRS</b><p>Inside a DRS zone and within 1.0 s of the car ahead, your rear flap opens by itself for extra top speed. It closes when you brake.</p></div><div class="gc"><b>⚡ ERS boost</b><p>Braking recharges the battery. Hold <span class="kc">Space</span> on a straight for a blue-trail power boost.</p></div><div class="gc"><b>🔧 2-Lane Pit Lane &amp; Team Boxes</b><p>Pit lane opens after Lap 1 via each circuit's pit entry chute (left after T18 on Marina Bay; right on standard circuits; blocked at race start). Autopilot cruises at 80 km/h in the Fast Travel Lane with a 4 s tyre selector, peels diagonally into your Team Pit Box for service, checks safe release traffic, then rejoins cleanly.</p></div><div class="gc"><b>🛞 Tyre endurance</b><p><span style="color:#ff2a2a">●</span> Soft (~5–10 laps) max grip. <span style="color:#ffd400">●</span> Medium (~10–15 laps) balanced. <span style="color:#f2f2f2">●</span> Hard (~15–20 laps) endurance.</p></div></div></div>
-<button class="btn sm go" id="sx">Done</button></div></div>
+<!-- Fixed-Size Sidebar Settings Modal -->
+<div id="set" class="modal" style="display:none"><div class="glass mc set-mc">
+<div class="nhdr set-hdr"><div><h2>⚙ SETTINGS</h2><p class="sub" id="setSub">Controls · Gameplay · Audio · Graphics · Account</p></div><button type="button" class="btn sm" id="sxTop">✕</button></div>
+<div class="set-shell">
+<div class="tabs set-nav">
+<button type="button" class="btn sm on" data-t="c">🎮 Controls</button>
+<button type="button" class="btn sm" data-t="gp">🏎 Gameplay</button>
+<button type="button" class="btn sm" data-t="a">🔊 Audio</button>
+<button type="button" class="btn sm" data-t="g">🖥 Graphics</button>
+<button type="button" class="btn sm" data-t="acc">👤 Account</button>
+<button type="button" class="btn sm" data-t="h">📖 How to Play</button>
+</div>
+<div class="set-body">
+<div id="t_c" class="set-pane">
+<h4>Keyboard Controls (PC)</h4>
+<p><span class="kc">W</span><span class="kc">↑</span> Accelerate &nbsp; <span class="kc">S</span><span class="kc">↓</span> Brake / reverse</p>
+<p><span class="kc">A</span><span class="kc">D</span><span class="kc">←</span><span class="kc">→</span> Steer &nbsp; <span class="kc">Space</span> ERS boost &nbsp; <span class="kc">C</span> Camera</p>
+<p><span class="kc">P</span>/<span class="kc">Esc</span> Pause &nbsp; <span class="kc">1</span><span class="kc">2</span><span class="kc">3</span> Pit tyre &nbsp; <span class="kc">M</span> Mute &nbsp; <span class="kc">L</span> Racing line</p>
+<h4>Sensitivity &amp; Input</h4>
+<label class="s">Steering sensitivity <b id="v_st">1.00</b><input type="range" id="s_st" min="0.5" max="1.5" step="0.05" value="1"></label>
+<label class="s"><input type="checkbox" id="s_touch"> Show on-screen Touch Controls (PC preview / tablet)</label>
+<label class="s">Touch button size <b id="v_bsz">1.15x</b><input type="range" id="s_bsz" min="0.8" max="1.4" step="0.05" value="1.15"></label>
+<label class="s"><input type="checkbox" id="s_dbg"> Network / FPS debug HUD (F3)</label>
+</div>
+<div id="t_gp" class="set-pane" hidden>
+<h4>Damage &amp; Realism</h4>
+<div class="ar"><span>Collision damage</span><div class="chips" data-k="dmg" id="dmgc"></div></div>
+<div class="ar"><span>Safety Car &amp; FIA flags</span><div class="chips" data-k="scMode" id="scc"></div></div>
+<p class="sub" style="margin:2px 0 10px">Damage: Off / Reduced (default) / Realistic · Safety Car: Auto (Realistic or 15+ laps) / On / Off</p>
+<h4>Season, Difficulty &amp; Assists</h4>
+<div class="ar"><span>F1 Season Roster</span><div class="chips" data-k="yr" id="yrc"></div></div>
+<div class="ar"><span>AI Difficulty</span><div class="chips" data-k="diff" id="diffc"></div></div>
+<div class="ar"><span>Steering assist</span><div class="chips" data-k="sa" id="sac"></div></div>
+<div class="ar"><span>Braking assist</span><div class="chips" data-k="ba" id="bac"></div></div>
+<div class="ar"><span>Racing line <span class="kc">L</span></span><div class="chips" data-k="ln" id="lnc"></div></div>
+<div class="ar"><span>ERS assist (auto boost)</span><div class="chips" data-k="ea" id="eac"></div></div>
+</div>
+<div id="t_a" class="set-pane" hidden>
+<h4>Engine &amp; Trackside Audio</h4>
+<div class="ar"><span>Engine profile</span><div class="chips"><span class="btn sm on is-selected" style="cursor:default">F1 V6 Turbo-Hybrid · Tuned Exhaust + Passing</span></div></div>
+<label class="s">Engine volume<input type="range" id="s_ev" min="0" max="1" step="0.05" value="0.7"></label>
+<label class="s">SFX / Music volume<input type="range" id="s_sv" min="0" max="1" step="0.05" value="0.7"></label>
+<label class="s"><input type="checkbox" id="s_mus" checked> Intro / Outro music</label>
+<label class="s"><input type="checkbox" id="s_mu"> Mute all sound</label>
+</div>
+<div id="t_g" class="set-pane" hidden>
+<h4>Performance / FPS Preset</h4>
+<div class="chips" id="gfxc"><button type="button" class="btn sm" id="gMax" data-g="maxfps">Max FPS</button><button type="button" class="btn sm on" id="gBal" data-g="balanced">Balanced</button><button type="button" class="btn sm" id="gUlt" data-g="ultra">Ultra</button></div>
+<div class="ar"><span>Frame rate target</span><div class="chips" id="fpsc"><button type="button" class="btn sm on" data-fps="120">Auto / 120 FPS</button><button type="button" class="btn sm" data-fps="90">90 FPS</button><button type="button" class="btn sm" data-fps="60">60 FPS</button></div></div>
+<div class="ar"><span>Shadows quality</span><div class="chips" id="shqc"><button type="button" class="btn sm" data-sh="off">Off</button><button type="button" class="btn sm" data-sh="low">Low</button><button type="button" class="btn sm on" data-sh="high">High</button></div></div>
+<label class="s"><input type="checkbox" id="s_rt" checked> Ray-Traced Reflections &amp; Advanced Lighting</label>
+<label class="s">HD Resolution Scale <b id="v_res">1.00x (HD)</b><input type="range" id="s_res" min="0.6" max="1.5" step="0.05" value="1"></label>
+<div class="ar"><span>Scenery &amp; Track detail</span><div class="chips"><button type="button" class="btn sm" id="dl">Low</button><button type="button" class="btn sm on" id="dh">High</button></div></div>
+<label class="s">Camera FOV <b id="v_fov">75</b><input type="range" id="s_fov" min="60" max="100" step="1" value="75"></label>
+</div>
+<div id="t_acc" class="set-pane" hidden>
+<h4>Driver Account &amp; Local Database</h4>
+<div class="card acc-box" id="accInfo"><b id="accState">Guest Mode</b><small id="accSub">Login or create a free local account to unlock &amp; save F2 → F1 Career Mode progress.</small></div>
+<div class="chips" style="margin:10px 0">
+<button type="button" class="btn sm go" id="accOpenAuth">🔑 Login / Create Account</button>
+<button type="button" class="btn sm" id="accLogout" style="display:none">🚪 Sign Out (Guest Mode)</button>
+</div>
+<h4>Backup Career Save (JSON)</h4>
+<div class="chips">
+<button type="button" class="btn sm" id="accExp">⬇ Export Save</button>
+<button type="button" class="btn sm" id="accImp">⬆ Import Save</button>
+<input type="file" id="accFile" accept=".json,application/json" style="display:none">
+</div>
+<p class="sub" id="accMsg" style="margin-top:8px"></p>
+</div>
+<div id="t_h" class="set-pane" hidden>
+<h4>Race Systems &amp; Strategy</h4>
+<div class="gr"><div class="gc"><b>📡 Auto-DRS &amp; Active Wings</b><p>Inside a DRS zone within 1.0 s of the car ahead (or on ERS Boost), your wing flaps animate open for extra straight-line speed and close under braking.</p></div><div class="gc"><b>⚡ ERS Battery</b><p>Braking recharges battery %. Hold <span class="kc">Space</span> on straights for extra power.</p></div><div class="gc"><b>🔧 2-Lane Pit Lane &amp; Repairs</b><p>Pit lane opens after Lap 1. Autopilot cruises at 80 km/h into your Team Box, swaps tyres, and repairs damaged wings/wheels.</p></div><div class="gc"><b>🛞 Tyre Temp &amp; Grip</b><p>Keep tyres in the 80–108°C green window for peak grip. Monitor wear, temps &amp; car damage in the bottom-right Telemetry MFD.</p></div></div>
+</div>
+</div>
+</div>
+<div class="set-foot"><button type="button" class="btn sm go" id="sx">Done</button></div>
+</div></div>
+
+<!-- Local Account Login / Register / Guest Modal -->
+<div id="authModal" class="modal" style="display:none"><div class="glass mc auth-mc">
+<div class="nhdr"><div><h2>👤 DRIVER ACCOUNT</h2><p class="sub" id="authPrompt">Sign in or create a local account to unlock &amp; save Career Mode</p></div><button type="button" class="btn sm" id="authX">✕</button></div>
+<div class="chips auth-tabs"><button type="button" class="btn sm on" id="authTabIn">Sign In</button><button type="button" class="btn sm" id="authTabUp">Create Account</button></div>
+<div class="auth-form">
+<label class="fb-lbl" for="authUser"><span>Driver Username</span></label>
+<input type="text" id="authUser" maxlength="18" autocomplete="username" placeholder="e.g. izreen99">
+<label class="fb-lbl" for="authPass"><span>Password</span></label>
+<input type="password" id="authPass" maxlength="32" autocomplete="current-password" placeholder="Min 4 characters">
+<p id="authErr" class="fb-st"></p>
+<div class="auth-acts">
+<button type="button" class="btn big go" id="authSubmit">Sign In</button>
+<button type="button" class="btn big" id="authGuest">Continue as Guest (Quick Race Only)</button>
+</div>
+</div>
+</div></div>
 
 <!-- Scrollable Updates Timeline Modal -->
-<div id="newsModal" class="modal" style="display:none"><div class="glass mc news-mc"><div class="nhdr"><div><h2>UPDATES</h2><p class="sub" id="newsSub">Current version: v1.4.4</p></div><button class="btn sm" id="nxTop">✕</button></div><div id="newsList" class="upd-scroll"></div><div class="upd-foot"><button class="btn big go" id="nx">Close</button></div></div></div>
+<div id="newsModal" class="modal" style="display:none"><div class="glass mc news-mc"><div class="nhdr"><div><h2>UPDATES</h2><p class="sub" id="newsSub">Current version: v1.4.5</p></div><button class="btn sm" id="nxTop">✕</button></div><div id="newsList" class="upd-scroll"></div><div class="upd-foot"><button class="btn big go" id="nx">Close</button></div></div></div>
 
 <!-- Career Animated Story Cutscene Modal -->
 <div id="storyModal" class="modal" style="display:none"><div class="glass mc story-mc"><div class="nhdr"><div><span class="st-spk" id="stSpk">TEAM PRINCIPAL</span><h2 id="stTitle">Career Story</h2></div><span class="st-step" id="stStep">1 / 3</span></div><div class="st-stage"><canvas id="storyCv" width="960" height="420"></canvas></div><div class="st-dlg"><p id="stSub"></p></div><div class="st-acts"><button type="button" class="btn sm on" id="stAuto">▶ Auto</button><button type="button" class="btn sm go" id="stAct" style="display:none">✍ Sign Contract</button><button type="button" class="btn sm go" id="stNext">Next ›</button><button type="button" class="btn sm" id="stSkip">Skip ››</button></div></div></div>
 
 <!-- In-Game Feedback, Suggestions & Newsletter Modal -->
-<div id="fbModal" class="modal" style="display:none"><div class="glass mc fb-mc"><div class="nhdr"><div><h2>💬 Feedback &amp; Newsletter <span class="nver">v1.4.4</span></h2><p class="sub">Send suggestions, report bugs, or subscribe for next patch updates</p></div><button class="btn sm" id="fbX">✕</button></div><div class="chips fb-cats" id="fbCats"><button type="button" class="btn sm on is-selected" data-c="Suggestion">💡 Suggestion</button><button type="button" class="btn sm" data-c="Bug Report">🐛 Bug</button><button type="button" class="btn sm" data-c="Gameplay">🏎 Gameplay</button><button type="button" class="btn sm" data-c="Circuit / Visuals">🗺 Circuit</button><button type="button" class="btn sm" data-c="Mobile / Browser">📱 Device</button></div><div class="fb-grid"><div class="fb-col"><label class="fb-lbl" for="fbMsg"><span>Your Feedback / Suggestion</span><small id="fbCnt">0/500</small></label><textarea id="fbMsg" maxlength="500" rows="4" placeholder="Tell admin what to add, improve, or fix in the next patch..."></textarea></div><div class="fb-col"><label class="fb-lbl" for="fbName"><span>Name / Driver Tag <small>(optional)</small></span></label><input type="text" id="fbName" maxlength="32" placeholder="e.g. MaxFan44"><label class="fb-lbl" for="fbMail"><span>Newsletter Email <small>(optional)</small></span></label><input type="email" id="fbMail" maxlength="80" placeholder="you@example.com"><label class="fb-chk"><input type="checkbox" id="fbNews" checked> Notify me about future Apex GP patches</label><label class="fb-chk"><input type="checkbox" id="fbDiag" checked> Attach version, circuit, device &amp; FPS</label></div></div><p id="fbSt" class="fb-st"></p><div class="fb-acts"><button type="button" class="btn big go" id="fbSend">📨 Send Feedback</button><button type="button" class="btn sm" id="fbGh" title="Open pre-filled GitHub Issue">GitHub Issue ↗</button></div></div></div>
+<div id="fbModal" class="modal" style="display:none"><div class="glass mc fb-mc"><div class="nhdr"><div><h2>💬 Feedback &amp; Newsletter <span class="nver">v1.4.5</span></h2><p class="sub">Send suggestions, report bugs, or subscribe for next patch updates</p></div><button class="btn sm" id="fbX">✕</button></div><div class="chips fb-cats" id="fbCats"><button type="button" class="btn sm on is-selected" data-c="Suggestion">💡 Suggestion</button><button type="button" class="btn sm" data-c="Bug Report">🐛 Bug</button><button type="button" class="btn sm" data-c="Gameplay">🏎 Gameplay</button><button type="button" class="btn sm" data-c="Circuit / Visuals">🗺 Circuit</button><button type="button" class="btn sm" data-c="Mobile / Browser">📱 Device</button></div><div class="fb-grid"><div class="fb-col"><label class="fb-lbl" for="fbMsg"><span>Your Feedback / Suggestion</span><small id="fbCnt">0/500</small></label><textarea id="fbMsg" maxlength="500" rows="4" placeholder="Tell admin what to add, improve, or fix in the next patch..."></textarea></div><div class="fb-col"><label class="fb-lbl" for="fbName"><span>Name / Driver Tag <small>(optional)</small></span></label><input type="text" id="fbName" maxlength="32" placeholder="e.g. MaxFan44"><label class="fb-lbl" for="fbMail"><span>Newsletter Email <small>(optional)</small></span></label><input type="email" id="fbMail" maxlength="80" placeholder="you@example.com"><label class="fb-chk"><input type="checkbox" id="fbNews" checked> Notify me about future Apex GP patches</label><label class="fb-chk"><input type="checkbox" id="fbDiag" checked> Attach version, circuit, device &amp; FPS</label></div></div><p id="fbSt" class="fb-st"></p><div class="fb-acts"><button type="button" class="btn big go" id="fbSend">📨 Send Feedback</button><button type="button" class="btn sm" id="fbGh" title="Open pre-filled GitHub Issue">GitHub Issue ↗</button></div></div></div>
 
 <!-- In-Race HUD -->
-<div id="hud"><div id="tower" class="glass"></div><div id="lapi" class="glass">LAP 1/3</div><button class="btn sm go" id="skipPrac" style="display:none">⏭ Skip to Race</button><div id="msg"></div><div id="pitLim" class="glass"><span class="pl-badge">80</span><div><b>PIT LIMITER ACTIVE</b><small>80 KM/H SPEED LIMIT</small></div></div><div id="pitPop" class="glass"><div class="pp-hdr"><b>🔧 PIT STOP TYRE CALL</b><span id="ppTm">4.0s</span></div><p class="pp-sub" id="ppSub">Auto-cruising at 80 km/h · Choose next compound</p><div class="pp-bar"><i id="ppBar"></i></div><div class="pp-grid" id="ppGrid"></div><button class="btn sm go" id="ppOk">Confirm Tyre Choice</button></div><div id="svc" class="glass"><b>PIT SERVICE</b><div class="sv"><i id="sv0"></i><i id="sv1"></i><i id="sv2"></i><i id="sv3"></i></div><span id="svt"></span><div class="bar"><i id="svb"></i></div></div><div id="lights" class="glass"><i></i><i></i><i></i><i></i><i></i></div>
-<div id="tele" class="glass"><div id="rev"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="rw"><b id="gear">N</b><span id="spd">0</span><small>KM/H</small></div><div class="ped"><div class="pb b"><i id="brkb"></i></div><div class="pb g"><i id="thrb"></i></div></div><div class="rw2"><div class="bar"><i id="ers"></i></div><span id="drs">DRS</span><span id="tyb">M</span></div><small id="tinfo"></small></div>
+<div id="hud"><div id="tower" class="glass"></div><div id="lapi" class="glass">LAP 1/3</div><button class="btn sm go" id="skipPrac" style="display:none">⏭ Skip to Race</button><div id="msg"></div><div id="fiaFlag" class="glass"><span class="ff-bar"></span><div class="ff-txt"><b id="ffTit">GREEN FLAG</b><small id="ffSub">TRACK CLEAR</small></div></div><div id="scAutoPill" class="glass"><span class="sc-dot"></span><b id="scAutoTxt">AUTO-DRIVE ACTIVE · FOLLOWING SAFETY CAR</b></div><div id="scPitPop" class="glass"><div class="scp-hdr"><b>📻 RACE ENGINEER · PIT ENTRY AHEAD</b><small>SAFETY CAR STRATEGY</small></div><div class="scp-btns"><button type="button" class="btn sm go" id="scBoxBtn">🔧 BOX THIS LAP (B)</button><button type="button" class="btn sm" id="scStayBtn">🏁 STAY OUT (X)</button></div></div><div id="scCd" class="glass"><small>GREEN FLAG · GET READY — HOLD GAS (W / ↑)</small><b id="scCdNum">3</b></div><div id="pitLim" class="glass"><span class="pl-badge">80</span><div><b>PIT LIMITER ACTIVE</b><small>80 KM/H SPEED LIMIT</small></div></div><div id="pitPop" class="glass"><div class="pp-hdr"><b>🔧 PIT STOP TYRE CALL</b><span id="ppTm">4.0s</span></div><p class="pp-sub" id="ppSub">Auto-cruising at 80 km/h · Choose next compound</p><div class="pp-bar"><i id="ppBar"></i></div><div class="pp-grid" id="ppGrid"></div><button class="btn sm go" id="ppOk">Confirm Tyre Choice</button></div><div id="svc" class="glass"><b>PIT SERVICE</b><div class="sv"><i id="sv0"></i><i id="sv1"></i><i id="sv2"></i><i id="sv3"></i></div><span id="svt"></span><div class="bar"><i id="svb"></i></div></div><div id="lights" class="glass"><i></i><i></i><i></i><i></i><i></i></div>
+<div id="timing" class="glass"><div class="tm-hdr"><b id="tmPos">P1/11</b><span id="tmCur">0:00.000</span></div><div class="tm-sec"><i id="tmS1">S1</i><i id="tmS2">S2</i><i id="tmS3">S3</i></div><div class="tm-rows"><div><span>BEST</span><b id="tmBest">—</b></div><div><span>PREV</span><b id="tmPrev">—</b></div></div></div>
+<div id="tele" class="glass sim-hud"><div id="rev"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sim-row"><div class="sim-bat"><div class="bat-hd"><span class="bat-ic">⚡</span><b id="ersPct">100%</b></div><div class="bar"><i id="ers"></i></div><span id="gripVal" class="grip-pill">GRIP 100%</span></div><div class="sim-top"><svg class="sim-gauge" viewBox="0 0 136 92" aria-hidden="true"><path class="sg-bg" d="M 15.4 83.2 A 56 56 0 1 1 120.6 83.2" pathLength="100"/><path id="rpmArc" class="sg-fill" d="M 15.4 83.2 A 56 56 0 1 1 120.6 83.2" pathLength="100" stroke-dasharray="100" stroke-dashoffset="70"/></svg><div class="sim-core"><b id="gear">N</b><span id="spd">0</span><small>KM/H · <em id="rpmVal">3500</em></small></div></div><div class="sim-ctl"><div class="ped"><div class="pb b"><i id="brkb"></i></div><div class="pb g"><i id="thrb"></i></div></div><div class="rw2"><span id="drs">DRS</span><span id="tyb">M</span></div></div></div><small id="tinfo"></small></div>
+<div id="mfd" class="glass"><div class="mfd-hdr"><span>CAR TELEMETRY</span><b id="engTemp">98°C</b><span id="mfdWarn" class="mfd-ok">OK</span></div><div class="mfd-grid"><div class="mfd-col"><div class="mfd-c" id="mfd_fl"><b>78°</b><small>W0%</small><em>310°</em></div><div class="mfd-c" id="mfd_rl"><b>78°</b><small>W0%</small><em>310°</em></div></div><svg id="carSvg" viewBox="0 0 80 124" aria-hidden="true"><rect id="mp_fw" x="14" y="4" width="52" height="10" rx="3" fill="#22e066"/><polygon points="34,14 46,14 44,44 36,44" fill="#64748b"/><rect id="mp_t0" x="8" y="20" width="12" height="22" rx="3" fill="#22e066"/><rect id="mp_t1" x="60" y="20" width="12" height="22" rx="3" fill="#22e066"/><polygon id="mp_flr" points="28,42 52,42 58,92 22,92" fill="#22e066" opacity=".65"/><path id="mp_sl" d="M24,44 L34,44 L34,88 L22,84 Z" fill="#22e066"/><path id="mp_sr" d="M46,44 L56,44 L58,84 L46,88 Z" fill="#22e066"/><rect id="mp_eng" x="34" y="48" width="12" height="36" rx="4" fill="#22e066"/><rect id="mp_t2" x="7" y="78" width="14" height="24" rx="3" fill="#22e066"/><rect id="mp_t3" x="59" y="78" width="14" height="24" rx="3" fill="#22e066"/><rect id="mp_rw" x="18" y="106" width="44" height="11" rx="3" fill="#22e066"/></svg><div class="mfd-col"><div class="mfd-c" id="mfd_fr"><b>78°</b><small>W0%</small><em>310°</em></div><div class="mfd-c" id="mfd_rr"><b>78°</b><small>W0%</small><em>310°</em></div></div></div></div>
 <div id="tc"><div class="tb" id="tL"><span class="ti">◀</span><small>LEFT</small></div><div class="tb" id="tR"><span class="ti">▶</span><small>RIGHT</small></div><div class="tb" id="tB">BRAKE</div><div class="tb" id="tG">GAS</div><div class="tb smt" id="tE">ERS</div><div class="tb smt" id="tCam">CAM</div><div class="tb smt" id="tPit">TYRE</div></div>
 <canvas id="mm" width="240" height="240"></canvas><button class="btn sm" id="lnb">Line: Corners (L)</button><button class="btn sm" id="camb">Cam: Close 3P (C)</button><button class="btn sm" id="tgl">Touch pad</button><div id="hint" class="glass">Click the game once, then: <b>W/↑</b> gas · <b>S/↓</b> brake · <b>A D/← →</b> steer · <b>Space</b> boost · <b>C</b> camera · <b>L</b> line</div><button class="btn sm" id="pbtn">⏸ Menu</button></div>
 <div id="pm" class="modal" style="display:none"><div class="glass pad" style="width:min(360px,90vw)"><h2>Paused</h2><button class="btn big" id="pr">Resume</button><button class="btn big go" id="pSkip" style="display:none">⏭ Skip Practice → Next</button><button class="btn big" id="pEnd" style="display:none">End Practice &amp; View Results</button><button class="btn big" id="pc">Camera</button><button class="btn big" id="ps">Settings</button><button class="btn big" id="pq">Quit to main menu</button></div></div>
 <div id="res" class="modal" style="display:none"><div class="glass mc" id="resin"></div></div><div id="winBadge"><div><b id="wbName"></b><span id="wbSub">CELEBRATION OUTLAP · LIVE</span></div></div><div id="netDbg"></div>
-<!-- Modular load order: core/data -> core/career -> core/world -> platform adapter (pc or mobile) -> core/engine -->
-<script src="src/core/data.js?v=1.4.4"></script>
-<script src="src/core/career.js?v=1.4.4"></script>
-<script src="src/core/world.js?v=1.4.4"></script>
-<script>document.write('<script src="src/'+(window.__APEX_MODE==='mobile'?'mobile/mobile.js':'pc/pc.js')+'?v=1.4.4"><\/script>');</script>
-<script src="src/core/engine.js?v=1.4.4"></script>
+<!-- Modular load order: core/data -> core/career -> core/world -> core/assets (Blender GLB) -> platform adapter -> core/engine -->
+<script src="src/core/data.js?v=1.4.5"></script>
+<script src="src/core/auth.js?v=1.4.5"></script>
+<script src="src/core/career.js?v=1.4.5"></script>
+<script src="src/core/world.js?v=1.4.5"></script>
+<script src="src/core/assets.js?v=1.4.5"></script>
+<script src="src/core/audio.js?v=1.4.5"></script>
+<script>document.write('<script src="src/'+(window.__APEX_MODE==='mobile'?'mobile/mobile.js':'pc/pc.js')+'?v=1.4.5"><\/script>');</script>
+<script src="src/core/engine.js?v=1.4.5"></script>
 </body></html>

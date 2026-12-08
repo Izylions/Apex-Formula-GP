@@ -162,7 +162,9 @@ class CareerManager{
  }
  load(){
   try{
-   const raw=JSON.parse(localStorage.getItem(CAREER_KEY)||'null');
+   const key=(window.AUTH&&AUTH.careerKey)?AUTH.careerKey():CAREER_KEY;
+   if(!key)return this.fresh();
+   const raw=JSON.parse(localStorage.getItem(key)||'null');
    if(raw&&typeof raw==='object'){
     const d=Object.assign(this.fresh(),raw);
     d.team=clamp(+d.team||0,0,TEAMS.length-1);
@@ -180,7 +182,7 @@ class CareerManager{
   }catch(e){}
   return this.fresh();
  }
- save(){try{localStorage.setItem(CAREER_KEY,JSON.stringify(this.data))}catch(e){}}
+ save(){try{const key=(window.AUTH&&AUTH.careerKey)?AUTH.careerKey():CAREER_KEY;if(!key)return;localStorage.setItem(key,JSON.stringify(this.data))}catch(e){}}
  badgeText(){
   const d=this.data;
   if(!d.created)return'NEW';

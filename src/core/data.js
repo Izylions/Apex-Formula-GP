@@ -7,17 +7,17 @@ const $=id=>document.getElementById(id),clamp=(v,a,b)=>v<a?a:v>b?b:v,TAU=Math.PI
 const angd=(a,b)=>{let d=a-b;while(d>Math.PI)d-=TAU;while(d<-Math.PI)d+=TAU;return d};
 const fmt=t=>{if(!isFinite(t)||t>1e8)return'--';const m=Math.floor(t/60);return m+':'+(t-m*60).toFixed(3).padStart(6,'0')};
 const TEAMS=[
- {n:'Ferrari',a:'FER',b:'SCUDERIA',c:0xb80818,d:0xf4f5f7,c3:0xffd200,wc:0x22252c,rw:0xf4f5f7,s:.96},
- {n:'Red Bull Racing',a:'RBR',b:'RED BULL',c:0x131a36,d:0xffcc00,c3:0xe10600,wc:0x1b1e26,rw:0x131a36,s:.965},
+ {n:'Ferrari',a:'FER',b:'SCUDERIA',c:0xc80818,d:0xf4f5f7,c3:0xffd200,wc:0x22252c,rw:0xf4f5f7,s:.96},
+ {n:'Red Bull Racing',a:'RBR',b:'RED BULL',c:0x121b3d,d:0xffcc00,c3:0xe10600,wc:0x1b1e26,rw:0x121b3d,s:.965},
  {n:'McLaren',a:'MCL',b:'MCLAREN',c:0xff7a00,d:0x16181e,c3:0x00b4ff,wc:0x181b22,rw:0xff7a00,mcl:1,s:.968},
- {n:'Mercedes',a:'MER',b:'PETRONAS',c:0x14171d,d:0x00d2be,c3:0xd41424,n2:0xc6ccd4,wc:0x1b1e26,rw:0x14171d,s:.958},
+ {n:'Mercedes',a:'MER',b:'PETRONAS',c:0x14171d,d:0x00d2be,c3:0xd41424,n2:0xc8cfd8,wc:0x1b1e26,rw:0x14171d,s:.958},
  {n:'Aston Martin',a:'AMR',b:'ARAMCO',c:0x006652,d:0xc8e600,c3:0x004a3b,wc:0x1a1f22,rw:0x006652,s:.932},
- {n:'Alpine',a:'ALP',b:'ALPINE',c:0x121824,d:0xff6eb4,c3:0x0090ff,wc:0x1a1e28,rw:0xff6eb4,s:.922},
+ {n:'Alpine',a:'ALP',b:'ALPINE',c:0x0078e8,d:0xff6eb4,c3:0x121824,wc:0x1a1e28,rw:0xff6eb4,s:.922},
  {n:'Williams',a:'WIL',b:'WILLIAMS',c:0x0046c8,d:0x00a8e8,c3:0x0a1c44,wc:0x182034,rw:0x0046c8,s:.925},
- {n:'Racing Bulls',a:'RBS',b:'VISA RB',c:0xf0f2f6,d:0x1e40ff,c3:0xe10600,wc:0x1c2028,rw:0x1e40ff,s:.92},
- {n:'Haas',a:'HAA',b:'HAAS F1',c:0xf0f2f5,d:0xe10600,c3:0x181a20,wc:0x1c1e24,rw:0x181a20,s:.912},
- {n:'Audi',a:'AUD',b:'AUDI F1',c:0xc4c8ce,d:0xf50537,c3:0x16181e,wc:0x1a1c22,rw:0xf50537,s:.91},
- {n:'Cadillac',a:'CAD',b:'CADILLAC',c:0x181c24,d:0xf0b818,c3:0xd81b28,n2:0x2b303b,wc:0x1c2028,rw:0x181c24,s:.905}
+ {n:'Racing Bulls',a:'RBS',b:'VISA RB',c:0xf2f4f8,d:0x1e40ff,c3:0xe10600,wc:0x1c2028,rw:0x1e40ff,s:.92},
+ {n:'Haas',a:'HAA',b:'HAAS F1',c:0xf2f3f5,d:0xe10600,c3:0x181a20,wc:0x1c1e24,rw:0x181a20,s:.912},
+ {n:'Audi',a:'AUD',b:'AUDI F1',c:0xc6cad0,d:0xf51828,c3:0x16181e,wc:0x1a1c22,rw:0xf51828,s:.91},
+ {n:'Cadillac',a:'CAD',b:'CADILLAC',c:0x14171e,d:0xdce2ec,c3:0xf0c238,n2:0x2b303b,wc:0x1c2028,rw:0x14171e,s:.905}
 ];
 // Recalibrated F1 tyre endurance: Soft ~5-10 laps, Medium ~10-15 laps, Hard ~15-20 laps
 const TIRES={
@@ -31,10 +31,17 @@ const RACE_LENGTHS=[
  {v:15,n:'Half Full',sub:'15 laps · ~10m prac',pracSec:600},
  {v:30,n:'Full',sub:'30 laps · ~10m prac',pracSec:600}
 ];
-const APP_VER='1.4.4';
+const APP_VER='1.4.5';
 const FEEDBACK_CFG={endpoint:'https://formsubmit.co/ajax/bc7ce6c0d06d9a80467360f958caec2b',ghRepo:'Izylions/Apex-Formula-GP'};
 const PATCH_HISTORY=[
- {ver:'1.4.4',status:'CURRENT',title:'Paddock UI Redesign, Career Mode (F2 → F1) & Bug Fixes',notes:[
+ {ver:'1.4.5',status:'CURRENT',title:'Grid Lights UI, Customise 3D Studio, Safety Car, FIA Flags & F1 Audio',notes:[
+  'New Grid Lights editorial motorsport UI across the Main Menu and Full-Screen Sub-Menus, plus a brand-new Customise 3D Studio (body paint, wing accent, helmet, rims & race number #1–#99) and playable Daily Challenge Time Trial (+500 PTS)',
+  'Added physical 3D Mercedes-AMG GT R Safety Car with single-file Auto-Drive train, Race Engineer Box/Stay-Out choice (B/X), 3-2-1 Green Flag countdown, Virtual Safety Car (180 km/h limiter), full FIA Flag system & colored minimap sectors (toggleable via Settings: Off / Auto / On)',
+  'Upgraded AI Race Strategist (mandatory 2-compound tyre stint rule, opportunistic SC/VSC pitting, widened 2-lane pit lane with zero exit traffic jams) and long-range AI wreck/hazard avoidance',
+  'Upgraded Blender 5.3 3D F1 Car, Articulated Driver, all 9 3D Circuit GLBs & instanced environment pack, directional wing/wheel damage, F1 MFD telemetry HUD, and V6 Turbo-Hybrid exhaust + clear Doppler passing audio',
+  'Added Local Driver Accounts & Guest Mode (isolated Career saves + JSON export/import), fixed PC vs Mobile touch detection, and fixed-size 6-tab Settings modal'
+ ]},
+ {ver:'1.4.4',status:'',title:'Paddock UI Redesign, Career Mode (F2 → F1) & Bug Fixes',notes:[
   'New Paddock Racing Main Menu with clearer layout, icon cards, and cleaner top/bottom button placement on PC and Mobile',
   'New Career Mode: Story Mode (F2 Junior to F1 Champion across 6 animated cutscenes with your Team Principal & 2nd driver teammate) plus a full 9-Circuit GP Championship with WDC & WCC points',
   'Interactive Contract Signing, animated driver/team principal story scenes, and a World Champion victory finale',
@@ -110,18 +117,18 @@ const TRACK_BASELINE={
  rcAccent:0xff2d3d,
  paddock:true,
  billboards:true,
- catchFence:true
+ catchFence:false
 };
 const TRACK_THEMES={
  sepang:{sky:['#1b5ec4','#4f9be8','#b7dcf6','#f4e5cd','#5e8a5c',40,.62,280],fog:0xcfdbe4,grade:'contrast(1.10) saturate(0.94) brightness(1.02)',turf:0x3c5234,kerbBorder:0x1b66c9,tecPro:[0xff6a00,0xf4f4f4],rcAccent:0x00d2be,wallSp:true},
  spa:{sky:['#3b536b','#70889e','#b4c2ce','#d6dde2','#2c4a32',56,.78,360],grade:'contrast(1.10) saturate(0.92) brightness(1.02)',turf:0x2c462e,kerbBorder:0xd4141c,tecPro:[0xe02424,0xf4f4f4],rcAccent:0xffd200},
  silver:{sky:['#2469bd','#5d9ee0','#bad8f2','#e5ecf2','#365c34',46,.68,310],grade:'contrast(1.09) saturate(0.95) brightness(1.02)',turf:0x3b5736,kerbBorder:0x1e4ea8,tecPro:[0x2a5bd7,0xf4f4f4],rcAccent:0xff2d3d},
- monaco:{sky:['#1256c4','#3e8ef0','#9fd3fa','#f0eadb','#1d5a8a',24,.48,250],grade:'contrast(1.09) saturate(0.98) brightness(1.02)',kerbBorder:0xd4141c,tecPro:[0xd4141c,0xf4f4f4],rcAccent:0xff2d3d,paddock:false},
+ monaco:{sky:['#1256c4','#3e8ef0','#9fd3fa','#f0eadb','#1d5a8a',24,.48,250],grade:'contrast(1.09) saturate(0.98) brightness(1.02)',kerbBorder:0xd4141c,tecPro:[0xd4141c,0xf4f4f4],rcAccent:0xff2d3d,paddock:false,catchFence:true},
  imola:{sky:['#2266c8','#589de6','#bcdcf5','#f5e6cc','#385e34',34,.58,290],grade:'contrast(1.09) saturate(0.96) brightness(1.02)',turf:0x3d5735,kerbBorder:0x15803d,tecPro:[0x15803d,0xf4f4f4],rcAccent:0xff2d3d},
  monza:{sky:['#2468c6','#5b9ee4','#bdddf4','#f3e5cc','#345a32',32,.56,300],grade:'contrast(1.09) saturate(0.96) brightness(1.02)',turf:0x385233,kerbBorder:0x15803d,tecPro:[0xd4141c,0xf4f4f4],rcAccent:0xff2d3d},
- marina:{sky:['#02040a','#050b18','#0a1326','#101a30','#050810',10,.08,0],fog:0x060b16,grade:'contrast(1.13) saturate(1.08)',kerbBorder:0x1b4fb8,tecPro:[0xffd200,0xf4f4f4],rcAccent:0x38e8ff,paddock:false,wallSg:true},
+ marina:{sky:['#02040a','#050b18','#0a1326','#101a30','#050810',10,.08,0],fog:0x060b16,grade:'contrast(1.13) saturate(1.08)',kerbBorder:0x1b4fb8,tecPro:[0xffd200,0xf4f4f4],rcAccent:0x38e8ff,paddock:false,wallSg:true,catchFence:true},
  bahrain:{sky:['#020309','#080a16','#161224','#241a24','#100c09',6,.08,0],fog:0x100e18,grade:'contrast(1.14) saturate(1.12)',kerbBorder:0xd4141c,tecPro:[0xd4141c,0xf4f4f4],rcAccent:0xffa63a},
- jeddah:{sky:['#010208','#030918','#08152b','#0d1d34','#040d16',8,.08,0],fog:0x061020,grade:'contrast(1.16) saturate(1.15)',kerbBorder:0x00d2be,tecPro:[0x1b7a5a,0xf4f4f4],rcAccent:0x6fd8ff,paddock:false}
+ jeddah:{sky:['#010208','#030918','#08152b','#0d1d34','#040d16',8,.08,0],fog:0x061020,grade:'contrast(1.16) saturate(1.15)',kerbBorder:0x00d2be,tecPro:[0x1b7a5a,0xf4f4f4],rcAccent:0x6fd8ff,paddock:false,catchFence:true}
 };
 function trackCfg(id){return Object.assign({},TRACK_BASELINE,TRACK_THEMES[id]||{})}
 /* Sepang trackside sponsors (fictional brands): [name, background, text colour] */

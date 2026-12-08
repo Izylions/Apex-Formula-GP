@@ -20,7 +20,12 @@ window.APEX_PLATFORM = {
   document.body.classList.remove('touch');
   document.body.classList.add('pc');
   const tgl = $('tgl');
-  if (tgl) tgl.onclick = () => document.body.classList.toggle('touch');
+  if (tgl) tgl.style.display = 'none';
+  const sTouch = $('s_touch');
+  if (sTouch) {
+   sTouch.checked = false;
+   sTouch.onchange = e => document.body.classList.toggle('touch', !!e.target.checked);
+  }
   // Also wire touch pad buttons in case a PC user clicks "Touch pad" to preview
   [['tL','left'],['tR','right'],['tG','up'],['tB','down'],['tE','ers']].forEach(([id,k])=>{
    const e=$(id);if(!e)return;

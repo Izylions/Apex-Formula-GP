@@ -4,6 +4,23 @@ All notable changes, bug fixes, visual upgrades, and feature patches for **Apex 
 
 ---
 
+## [v1.4.5] — Grid Lights Full-Screen UI, Customise 3D Studio, Daily Challenge, Safety Car, FIA Flags, AI Strategist & Blender 3D Assets
+### Added & Upgraded
+- **Grid Lights Editorial UI & Full-Screen Sub-Menus (`index.html`, `mobile.html`, `src/core/base.css`, `src/core/engine.js`)**:
+  - Redesigned Main Menu & all Sub-Menus (`Select Circuit`, `Team & Driver`, `Race Setting`, `Briefing`, `Career`, `Multiplayer`, fixed-size 6-tab `Settings`, `Auth`, `Updates`, `Feedback`, `Pause`, `Results`) into a clean editorial motorsport layout while keeping the live 3D racing background and broadcast in-race HUD intact.
+  - Archived previous Arcade Pro UI in `docs/ui-history/v1.5.0-arcade-pro/`.
+- **Customise 3D Studio & Daily Challenge (`index.html`, `mobile.html`, `src/core/engine.js`, `src/core/assets.js`)**:
+  - Live 3D studio for painting custom F1 body livery, aero accents, helmet shell, wheel rims, and driver number (`#1–#99`) applied across showcase & races.
+  - Playable daily-rotating **Daily Challenge** Time Trial (`+500 PTS`) with date-based completion persistence.
+- **3D Mercedes-AMG GT R Safety Car, VSC, Full FIA Flags & Realism Toggle (`assets/models/safety_car_v15.glb`, `src/core/engine.js`)**:
+  - Physical 3D AMG Safety Car parked at Pit Exit, deploys on track incidents with single-file Auto-Drive train, interactive **Box This Lap (`B`) / Stay Out (`X`)** pit call, **3-2-1 Green Flag countdown**, **VSC 180 km/h limiter**, colored 3-sector minimap, and **Safety Car & FIA Flags** realism option (`Off` / `Auto` / `On`).
+- **Widened Non-Blocking Pit Lane, AI 2-Stint Strategist & Hazard Avoidance (`src/core/world.js`, `src/core/engine.js`)**:
+  - Widened pit lane by `+14u` with non-blocking service bay exit logic, mandatory 2-compound AI stint stops (`>= 5` laps), opportunistic SC/VSC pitting, and long-range (`440u`) AI wreck avoidance.
+- **F1 V6 Turbo-Hybrid Audio, Local Account DB & Blender 5.3 3D Assets (`src/core/audio.js`, `src/core/auth.js`, `src/core/assets.js`, `assets/models/*.glb`)**:
+  - Realistic 8-speed Sepang `300+ km/h` Gear 8 progression, clear Doppler F1 passing flyby audio, Local Account / Guest Mode with Career save isolation & JSON export/import, directional Player + AI wing/wheel damage, and Blender 5.3 GLB car, driver, 9 circuits & environment props.
+
+---
+
 ## [v1.4.4] — Paddock Racing UI, Scrollable Updates, Post-Race Overlap Fix & Career Mode (F2 → F1)
 ### Added & Upgraded
 - **Arcade Pro Main Menu Redesign (`index.html`, `mobile.html`, `src/core/base.css`, `src/core/engine.js`)**:

@@ -1,15 +1,17 @@
 # Apex Formula GP (Apex GP 3D) — Context Sync
 
-- **Current Version**: `v1.4.4`
+- **Current Version**: `v1.5.0` (Local Dev — awaiting user preview approval before GitHub publish)
 - **Repository**: `https://github.com/Izylions/Apex-Formula-GP` (`main`)
-- **Stack**: Modular HTML5 / CSS3 / Vanilla JS + Three.js `r128` + PeerJS `1.5.4` (PC & Mobile Landscape, up to `120 FPS` native render with decoupled `60 Hz` fixed-step physics + sub-frame interpolation).
+- **Stack**: Modular HTML5 / CSS3 / Vanilla JS + Three.js `r128` (`GLTFLoader`) + **Steam Blender 5.3 `.glb` 3D Asset Pipeline** + PeerJS `1.5.4` (PC & Mobile Landscape, up to `120 FPS` native render with decoupled `60 Hz` fixed-step physics + sub-frame interpolation).
 
 ## Module Map
-- `index.html` / `mobile.html`: Desktop + auto-routing entry and dedicated mobile landscape entry (`?v=1.4.4`), Paddock Racing Main Menu (`#bCR`, `#bSP`, `#bMP`), Career Paddock Hub (`#s_career`), animated Story Cutscene modal (`#storyModal`), scrollable `UPDATES` modal (`#newsModal`), and `#fbModal` Feedback & Newsletter modal (`FEEDBACK_CFG` anonymized FormSubmit token + GitHub Issue fallback).
-- `src/core/data.js`: `APP_VER`, `PATCH_HISTORY` (plain-language scrollable timeline), `TEAMS` (11), `ROSTERS` (`2026`/`2027`), `TIRES`, `RACE_LENGTHS`, all 9 `TRACKS`, `TRACK_THEMES`, `pitBox(t) = 6 + t * 4`, `drawTrk()`, `drawDrv()`.
+- `index.html` / `mobile.html`: Desktop + auto-routing entry and dedicated mobile landscape entry (`?v=1.5.0`), loads `THREE.GLTFLoader` + `src/core/assets.js`, Paddock Racing Main Menu (`#bCR`, `#bSP`, `#bMP`), Career Paddock Hub (`#s_career`), animated Story Cutscene modal (`#storyModal`), scrollable `UPDATES` modal (`#newsModal`), and `#fbModal` Feedback & Newsletter modal (`FEEDBACK_CFG` anonymized FormSubmit token + GitHub Issue fallback).
+- `src/core/assets.js`: `window.ASSETS` non-blocking Blender 5.3 `.glb` preload & cache (`f1_car_v15.glb`, `f1_driver_v15.glb`, 7 `env_*.glb` GPU-instanced prop packs, and on-demand 8-chunk `assets/models/tracks/<id>.glb` track loader), official 2026 11-team PBR material mapper, animated car/driver pivot binding, and safe shared-geometry caching.
+- `assets/models/`: Blender 5.3 `.glb` assets (`f1_car_v15.glb` 615 KB, `f1_driver_v15.glb` 90.5 KB, 7 `env_*.glb` props 106 KB total, and `tracks/{sepang,marina,bahrain,spa,silver,monaco,imola,monza,jeddah}.glb`).
+- `src/core/data.js`: `APP_VER` (`1.5.0`), `PATCH_HISTORY` (plain-language scrollable timeline), official 2026 `TEAMS` (11), `ROSTERS` (`2026`/`2027`), `TIRES`, `RACE_LENGTHS`, all 9 `TRACKS`, `TRACK_THEMES`, `pitBox(t) = 6 + t * 4`, `drawTrk()`, `drawDrv()`.
 - `src/core/career.js`: `CareerManager`, `CAREER_STORY` (6 chapters F2 → F1), `CAREER_GP_CALENDAR` (all 9 circuits), `drawPrincipal()`, animated 60 FPS `#storyCv` video story player (contract signing, Team Principal / Driver / 2nd Driver teammate dialogues, finale fireworks), persistent WDC & WCC points (`apexgp3d.career.v1`).
-- `src/core/world.js`: Procedural textures (`TX`), `Track` spline/elevation/DRS/dynamic safe barriers (`bwL`/`bwR`, `gvL`/`gvR`), 2-lane pit corridor geometry (`pitOff`, `pitApron`, `pitFastOff`, `pitLaneSep`, `pitBoxOff`, `pitWallOut`), `mkCar()`, `mkDriver()`, `Parts`, `Fireworks`.
-- `src/core/engine.js`: `SFX` (deep F1 `V8` synth), `Car` physics/tyres/pit bounds, `Game` loop, 9-circuit 3D world builder, universal 2-lane pit complex + multi-car pit routing, `syncModalStack()` post-race modal overlap guard, Career Hub & 2nd-driver teammate grid spawning (`raceSP`), `ctrlP`/`ctrlAI`/`aiPit`, HUD, menus, and PeerJS STUN/TURN multiplayer.
+- `src/core/world.js`: Procedural textures (`TX`) + Sobel PBR normal maps (`TX.aN`, `TX.cfN`, `TX.gN`, `TX.wN`), `Track` spline/elevation/DRS/dynamic safe barriers (`bwL`/`bwR`, `gvL`/`gvR`), 2-lane pit corridor geometry, `mkCar()` & `mkDriver()` (delegate to `ASSETS` Blender models with procedural fallback), `Parts`, `Fireworks`.
+- `src/core/engine.js`: `SFX` (deep F1 `V8` synth), `Car` physics/tyres/pit bounds/tyre smoke, `Game` loop, 9-circuit 3D world builder (mounting Blender tracks + instanced Blender trees/palms/pit gantries/pit crew/paddock HQ/city towers/flags), universal 2-lane pit complex + multi-car pit routing, `syncModalStack()` post-race modal overlap guard, Career Hub & 2nd-driver teammate grid spawning (`raceSP`), `ctrlP`/`ctrlAI`/`aiPit`, HUD, menus, and PeerJS STUN/TURN multiplayer.
 - `src/core/base.css`, `src/pc/pc.{css,js}`, `src/mobile/mobile.{css,js}`: Platform adapters, touch controls, and responsive fixed-box step menus.
 
 ## All 9 Circuits (`pitSide`)

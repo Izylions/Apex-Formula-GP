@@ -105,15 +105,16 @@ label.s{margin:8px 0;color:var(--t2)}label.s b{color:#fff}
 #tele{right:12px;bottom:12px;padding:9px 14px;width:250px;border-radius:14px}#spd{font-size:42px}#gear{font-size:30px}.rw{gap:8px}
 #tele small{color:var(--t2)}#msg{top:56px;font-size:19px}#lights{top:92px;padding:9px 12px}#lights i{width:30px;height:30px}
 .qbtn{background:rgba(10,14,24,.78);border-color:rgba(255,255,255,.22);padding:6px 12px;font-size:13px}
-#mm{position:absolute;right:12px;top:52px;width:132px;height:132px;border-radius:14px;background:rgba(10,14,24,.66);border:1px solid rgba(255,255,255,.22);box-shadow:0 8px 22px rgba(0,0,0,.45)}
-#lnb{position:absolute;right:12px;top:192px;font-size:12px;padding:4px 12px}
+#mm{position:absolute;right:12px;top:144px;width:128px;height:128px;border-radius:14px;background:rgba(10,14,24,.66);border:1px solid rgba(255,255,255,.22);box-shadow:0 8px 22px rgba(0,0,0,.45)}
+#lnb{position:absolute;right:12px;top:278px;font-size:12px;padding:4px 12px}
 #err{position:fixed;left:8px;bottom:8px;max-width:70vw;padding:6px 10px;background:rgba(160,20,20,.9);color:#fff;font:12px monospace;border-radius:8px;z-index:70;display:none}
 #fade{position:fixed;inset:0;background:#04060b;opacity:0;pointer-events:none;transition:opacity .33s ease;z-index:60}
 #hud.in{animation:hin .5s ease}@keyframes hin{from{opacity:0}to{opacity:1}}
 td,th{padding:4px 6px;font-size:14px}th{color:var(--t2);font-weight:600}
 body.touch #tc{display:block}body.touch #tower{display:none}
-#hint{position:absolute;left:50%;bottom:118px;transform:translateX(-50%);padding:8px 16px;font-size:13px;text-align:center;transition:opacity .6s}
-#tgl{position:absolute;right:12px;top:222px;font-size:12px;padding:4px 12px}
+#hint{position:absolute;left:50%;bottom:164px;transform:translateX(-50%);padding:7px 15px;font-size:12.5px;text-align:center;transition:opacity .6s}
+#tgl{position:absolute;right:12px;top:338px;font-size:12px;padding:4px 12px}
+#camb{position:absolute;right:12px;top:308px;font-size:12px;padding:4px 12px}
 body.pc:not(.touch) #tc{display:none}body.pc:not(.touch) #tower{display:block}
 
 /* ---- Restored Glassmorphism Menu UI (modest 12px blur for 60 FPS) ---- */
@@ -175,8 +176,8 @@ body.touch #skipPrac{left:max(8px,env(safe-area-inset-left));top:calc(max(6px,en
 #msg.warn{background:linear-gradient(135deg,rgba(68,46,0,.96),rgba(34,22,0,.96))!important;border:2px solid #ffd026!important;border-left:6px solid #ffb300!important;color:#fff4bf!important;box-shadow:0 0 26px rgba(255,196,0,.42),0 8px 24px rgba(0,0,0,.55)!important}
 #msg.pit{background:linear-gradient(135deg,rgba(12,38,62,.95),rgba(10,20,36,.95))!important;border:2px solid #38c4ff!important;border-left:6px solid #ffd026!important;color:#e6f6ff!important}
 #tower{top:64px;left:12px;border-left:0;border-radius:10px;background:rgba(10,15,24,.82);min-width:190px;font-size:12px}
-#mm{border-radius:14px;background:rgba(10,15,24,.82);border:1.5px solid rgba(255,255,255,.32);right:12px;top:56px;width:176px;height:176px;box-shadow:0 10px 28px rgba(0,0,0,.52)}
-#lnb{top:240px}#camb{position:absolute;right:12px;top:270px;font-size:12px;padding:4px 12px}#tgl{top:300px}
+#mm{border-radius:14px;background:rgba(10,15,24,.82);border:1.5px solid rgba(255,255,255,.32);right:12px;top:156px;width:142px;height:142px;box-shadow:0 10px 28px rgba(0,0,0,.52)}
+#lnb{top:306px}#camb{position:absolute;right:12px;top:334px;font-size:12px;padding:4px 12px}#tgl{top:362px}
 .qbtn{font-family:"Chakra Petch",Arial,sans-serif;border-radius:8px;position:relative}
 
 /* ---- Phase 1 & 2B: Adjustable Mobile HUD, Scoreboard Tyre Badges & Landscape Menu UI ---- */
@@ -606,7 +607,8 @@ body.touch #nav.paddock-dock,body.touch .fb-fab{backdrop-filter:none!important;-
 
 /* ---- Arcade Pro Main Menu (Left Angled Gold Rail + Wide Live 3D Race Center + Bottom-Right Spotlight Card) ---- */
 #s_main{padding:0!important;align-items:stretch!important;justify-content:flex-start!important}
-#s_main::before{content:"";position:fixed;inset:0;width:42vw;background:linear-gradient(90deg,rgba(4,7,14,.80) 0%,rgba(6,10,18,.44) 64%,rgba(6,10,18,0) 100%);pointer-events:none;z-index:0}
+#s_main::before{content:"";position:fixed;inset:0;width:45vw;background:linear-gradient(90deg,rgba(4,7,14,.88) 0%,rgba(6,10,18,.52) 62%,rgba(6,10,18,0) 100%);pointer-events:none;z-index:0}
+#qb{gap:6px}.qbtn{padding:6px 11px;font-size:12px;border-radius:7px}
 #nav.ap-menu{position:fixed;left:max(24px,env(safe-area-inset-left));top:max(18px,env(safe-area-inset-top));bottom:max(34px,calc(env(safe-area-inset-bottom) + 28px));width:min(260px,32vw);display:flex;flex-direction:column;justify-content:center;gap:12px;z-index:2;pointer-events:auto}
 .ap-prof{display:flex;align-items:center;gap:9px;padding-bottom:8px;border-bottom:2px solid #f5b800;width:fit-content;min-width:190px}
 .ap-init{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:6px;background:rgba(245,184,0,.16);border:1.5px solid #f5b800;color:#f5b800;font-family:"Chakra Petch",Arial,sans-serif;font-weight:900;font-size:13px}
@@ -634,9 +636,76 @@ body.touch #nav.paddock-dock,body.touch .fb-fab{backdrop-filter:none!important;-
 .ap-tags span{padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;background:rgba(255,255,255,.1);color:#e2e8f0;border:1px solid rgba(255,255,255,.14)}
 .btn.ap-go{width:100%;padding:9px 14px;border-radius:4px;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%);background:#f5b800!important;border-color:#ffd84d!important;color:#080c14!important;font-family:"Chakra Petch","Segoe UI",sans-serif;font-size:13.5px;font-weight:900;letter-spacing:1px;text-align:center}
 .btn.ap-go:hover{background:#ffd238!important;transform:translateY(-1px)}
-.ap-foot{position:fixed;left:max(24px,env(safe-area-inset-left));right:max(24px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#9eb2d0;pointer-events:none;z-index:2;text-shadow:0 1px 4px #000}
+.ap-foot{position:fixed;left:max(24px,env(safe-area-inset-left));right:max(24px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:11px;color:#9eb2d0;pointer-events:none;z-index:2;text-shadow:0 1px 4px #000}
+.ap-dots{display:flex;align-items:center;gap:6px}.ap-dots i{display:block;width:24px;height:3px;border-radius:2px;background:rgba(255,255,255,.22);transition:width .2s ease,background .2s ease}.ap-dots i.on{width:34px;background:#f5b800;box-shadow:0 0 8px rgba(245,184,0,.65)}
 .ap-foot kbd{padding:1px 5px;border-radius:4px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#fff;font-family:monospace;font-size:10px}
 .ap-live{font-family:monospace;font-weight:800;letter-spacing:.6px;color:#f5b800}
+
+/* Panel C Sim Racing F1 MFD Telemetry HUD + Car Condition + Sector Timing (matches user screenshot) */
+#timing{position:absolute;right:12px;top:50px;width:176px;padding:7px 10px;border-radius:10px;background:rgba(8,12,20,.82);border:1px solid rgba(255,255,255,.18);font-family:"Chakra Petch","Barlow Condensed",Arial,sans-serif;font-variant-numeric:tabular-nums;pointer-events:none}
+.tm-hdr{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:800;letter-spacing:.4px}
+.tm-hdr b{color:#f5b800}.tm-hdr span{color:#fff;font-size:14px}
+.tm-sec{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin:4px 0 5px}
+.tm-sec i{font-style:normal;text-align:center;font-size:9.5px;font-weight:800;padding:2px 0;border-radius:3px;background:rgba(255,255,255,.12);color:#9eb2d0;border-bottom:2px solid #475569}
+.tm-sec i.g{color:#22e066;border-bottom-color:#22e066}.tm-sec i.p{color:#e879f9;border-bottom-color:#c026d3}.tm-sec i.y{color:#f5b800;border-bottom-color:#f5b800}
+.tm-rows{display:grid;gap:2px;font-size:11px;color:#cbd5e1}.tm-rows div{display:flex;justify-content:space-between}.tm-rows span{opacity:.7;font-size:10px;letter-spacing:.6px}.tm-rows b{color:#fff}
+
+#tele.sim-hud{width:348px;padding:7px 12px 6px;background:linear-gradient(180deg,rgba(8,12,20,.86),rgba(6,9,15,.94));border:1px solid rgba(255,255,255,.16);border-top:2px solid rgba(245,184,0,.6)}
+.sim-row{display:grid;grid-template-columns:86px 1fr 88px;align-items:center;gap:8px}
+.sim-bat{display:flex;flex-direction:column;gap:4px}
+.bat-hd{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:900;color:#fde047}
+.bat-ic{display:inline-flex;align-items:center;justify-content:center;padding:1px 4px;border-radius:3px;background:#f5b800;color:#090d16;font-size:10px;line-height:1}
+.sim-bat .bar{width:100%;max-width:none;height:5px;background:rgba(255,255,255,.14)}.sim-bat #ers{background:linear-gradient(90deg,#f5b800,#fde047)}
+.grip-pill{font-size:10px;font-weight:800;letter-spacing:.5px;color:#38bdf8}
+.sim-top{position:relative;display:flex;align-items:center;justify-content:center;height:78px;margin-bottom:0}
+.sim-gauge{width:128px;height:84px;display:block;overflow:visible}
+.sg-bg{fill:none;stroke:rgba(255,255,255,.12);stroke-width:7.5;stroke-linecap:round}
+.sg-fill{fill:none;stroke:#22e066;stroke-width:7.5;stroke-linecap:round;transition:stroke-dashoffset .06s linear,stroke .12s ease}
+.sim-core{position:absolute;inset:12px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;line-height:1}
+.sim-core #gear{width:auto;height:auto;background:none;color:#f5b800;font-size:14px;font-weight:900;letter-spacing:.8px;padding:0;margin-bottom:1px}
+.sim-core #spd{font-size:32px;min-width:0;text-align:center;color:#fff;letter-spacing:-.5px}
+.sim-core small{font-size:8.5px;letter-spacing:.9px;color:#9eb2d0;font-weight:800;margin-top:1px}
+.sim-core em{font-style:normal;color:#e2e8f0}
+.sim-ctl{display:flex;flex-direction:column;gap:5px;align-items:stretch}
+.sim-ctl .ped{margin:0;height:28px;justify-content:center;gap:6px}.sim-ctl .ped .pb{height:28px;width:9px}
+.sim-ctl .rw2{margin:0;gap:5px;justify-content:center}#tele .sim-ctl #drs{font-size:10px;padding:2px 6px}#tele .sim-ctl #tyb{width:22px;height:22px;font-size:12px;line-height:22px}
+#tele.sim-hud #rev{margin:0 0 4px;gap:3px}
+#tele.sim-hud #rev i{height:4px;border-radius:2px}
+#tele.sim-hud #tinfo{display:block;text-align:center;font-size:10px;margin-top:3px;opacity:.85}
+
+#mfd{position:absolute;right:12px;bottom:10px;width:246px;padding:8px 10px 7px;border-radius:12px;background:linear-gradient(180deg,rgba(8,14,26,.86),rgba(5,9,18,.93));border:1px solid rgba(56,189,248,.28);font-family:"Chakra Petch","Barlow Condensed",Arial,sans-serif;font-variant-numeric:tabular-nums;pointer-events:none}
+.mfd-hdr{display:flex;align-items:center;justify-content:space-between;font-size:10px;font-weight:800;letter-spacing:.9px;color:#9eb2d0;margin-bottom:5px;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:3px}
+.mfd-hdr b{color:#38bdf8;font-size:11px}.mfd-ok{color:#22e066}.mfd-warn{color:#ff2d3d;animation:blink .7s infinite}
+@keyframes blink{50%{opacity:.35}}
+.mfd-grid{display:grid;grid-template-columns:1fr 76px 1fr;align-items:center;gap:4px}
+.mfd-col{display:flex;flex-direction:column;justify-content:space-between;height:112px}
+.mfd-c{display:flex;flex-direction:column;line-height:1.15;font-size:11px;padding:3px 5px;border-radius:5px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.mfd-c b{color:#22e066;font-size:12px}.mfd-c small{color:#cbd5e1;font-size:9.5px}.mfd-c em{font-style:normal;color:#f59e0b;font-size:9.5px;font-weight:700}
+#carSvg{width:76px;height:112px;display:block;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+
+body.touch #timing{display:none!important}
+body.touch #mm{top:46px;right:8px;width:106px;height:106px}
+body.touch #mfd{right:120px;top:46px;bottom:auto;width:168px;padding:4px 6px;border-radius:9px}
+body.touch .mfd-hdr{font-size:8.5px;margin-bottom:2px;padding-bottom:2px}
+body.touch .mfd-hdr b{font-size:9.5px}
+body.touch .mfd-grid{grid-template-columns:1fr 50px 1fr;gap:2px}
+body.touch .mfd-col{height:74px}
+body.touch .mfd-c{padding:1px 3px;font-size:9px}.body.touch .mfd-c b{font-size:9.5px}.body.touch .mfd-c small{font-size:7.5px}.body.touch .mfd-c em{display:none}
+body.touch #carSvg{width:50px;height:74px}
+
+body.touch #tele.sim-hud{width:auto;min-width:196px;padding:4px 8px 4px;background:rgba(8,12,20,.88);border-top:1.5px solid rgba(245,184,0,.55)}
+body.touch .sim-row{grid-template-columns:56px 1fr 48px;gap:5px}
+body.touch .bat-hd{font-size:10px}.body.touch .bat-ic{font-size:8px;padding:1px 3px}.body.touch .grip-pill{font-size:8.5px}
+body.touch .sim-top{height:54px;margin-bottom:0}
+body.touch .sim-gauge{width:84px;height:56px}
+body.touch .sim-core{inset:8px 0 0}
+body.touch .sim-core #gear{font-size:11px;margin-bottom:0}
+body.touch .sim-core #spd{font-size:20px}
+body.touch .sim-core small{font-size:7px}
+body.touch .sim-ctl .ped{display:none}
+body.touch #tele.sim-hud #rev{display:none}
+body.touch #tele.sim-hud #tinfo{display:none}
+body.touch .ap-dots{display:none}
 
 body.touch #spotCard.ap-spot{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 @media (max-height:500px),(max-width:700px){
@@ -648,4 +717,294 @@ body.touch #spotCard.ap-spot{backdrop-filter:none!important;-webkit-backdrop-fil
  .ap-eye{font-size:8.5px}.ap-spot h3{font-size:14.5px;margin:2px 0 3px}.ap-spot p{font-size:10px;line-height:1.3;margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
  .ap-tags{gap:4px;margin-bottom:6px}.ap-tags span{font-size:8.5px;padding:1px 5px}.btn.ap-go{padding:6px 10px;font-size:11px}
  .ap-foot{left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(4px,env(safe-area-inset-bottom));font-size:9px}
+}
+
+/* ---- v1.5.0 Polish: Hide PC Touch-Pad Trap + Fixed-Size Sidebar Settings + Guest Career Lock/Blur + Auth Modal ---- */
+body.pc #tgl{display:none!important}
+.set-mc{width:min(820px,94vw)!important;height:min(510px,86dvh)!important;max-height:86dvh!important;display:flex!important;flex-direction:column!important;padding:14px 16px!important;overflow:hidden!important}
+.set-hdr{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.14);flex:none}
+.set-shell{display:grid;grid-template-columns:168px 1fr;gap:14px;flex:1;min-height:0;overflow:hidden}
+.set-nav{display:flex!important;flex-direction:column!important;gap:6px!important;margin:0!important;padding-right:10px;border-right:1px solid rgba(255,255,255,.14);overflow-y:auto;align-items:stretch}
+.set-nav .btn{text-align:left;justify-content:flex-start;padding:9px 11px;font-size:13px;border-radius:9px;width:100%}
+.set-body{flex:1;min-height:0;overflow-y:auto;padding-right:6px}
+.set-pane h4{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#f5b800}
+.set-pane h4:not(:first-child){margin-top:14px}
+.set-foot{display:flex;justify-content:flex-end;margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,.12);flex:none}
+.acc-box{padding:11px 13px;display:flex;flex-direction:column;gap:4px}
+.acc-box b{font-size:15px;color:#fff}.acc-box small{font-size:12px;color:#cbd5e1}
+
+/* Guest Mode Career Blur / Lock */
+.mi.ap-item.locked{opacity:.72;position:relative}
+.mi.ap-item.locked .ap-lbl{filter:blur(.6px)}
+.mi.ap-item.locked::after{content:"🔒 LOGIN";font-size:9px;font-weight:900;letter-spacing:.6px;padding:2px 6px;border-radius:4px;background:rgba(245,184,0,.22);border:1px solid rgba(245,184,0,.55);color:#fde047;margin-right:4px}
+.ap-spot.locked h3,.ap-spot.locked p,.ap-spot.locked .ap-tags{filter:blur(1.4px);opacity:.65}
+.ap-spot.locked .ap-eye{color:#f5b800}
+
+/* Local Account Auth Modal */
+.auth-mc{width:min(420px,92vw)!important;padding:16px 18px!important}
+.auth-tabs{margin:6px 0 10px;gap:6px}.auth-tabs .btn{flex:1}
+.auth-form{display:flex;flex-direction:column;gap:8px}
+.auth-form input{width:100%;padding:9px 11px;border-radius:9px;border:1px solid rgba(255,255,255,.22);background:rgba(6,10,18,.78);color:#fff;font-size:14px;outline:none;box-sizing:border-box}
+.auth-form input:focus{border-color:#f5b800}
+.auth-acts{display:flex;flex-direction:column;gap:7px;margin-top:4px}
+.auth-acts .btn{margin:0;width:100%}
+
+@media (max-height:500px),(max-width:700px){
+ .set-mc{width:min(760px,96vw)!important;height:min(365px,92dvh)!important;padding:9px 11px!important}
+ .set-hdr{margin-bottom:6px;padding-bottom:5px}.set-hdr h2{font-size:15px}.set-hdr .sub{display:none}
+ .set-shell{grid-template-columns:132px 1fr;gap:10px}
+ .set-nav .btn{padding:6px 8px;font-size:11px}
+ .set-foot{margin-top:6px;padding-top:5px}
+}
+
+/* ---- v1.5.0 FIA Race Control Flag Banner (Green / Yellow / VSC / SC / Red / Blue / White / BW / Black) ---- */
+#fiaFlag{display:none;position:absolute;top:56px;left:50%;transform:translateX(-50%);z-index:26;align-items:center;gap:10px;padding:7px 16px 7px 11px;border-radius:10px;min-width:210px;max-width:min(440px,46vw);border:2px solid rgba(255,255,255,.32);background:rgba(8,12,20,.94)!important;box-shadow:0 8px 26px rgba(0,0,0,.55);font-family:"Chakra Petch",Arial,sans-serif;pointer-events:none}
+#fiaFlag.on{display:flex}
+#fiaFlag .ff-bar{width:14px;height:32px;border-radius:4px;flex:none;background:#22e066;box-shadow:0 0 12px rgba(34,224,102,.65)}
+#fiaFlag .ff-txt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+#fiaFlag b{font-size:14px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fiaFlag small{font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fiaFlag.f-green{border-color:#22e066;background:linear-gradient(135deg,rgba(8,44,22,.96),rgba(6,22,12,.96))!important}#fiaFlag.f-green .ff-bar{background:#22e066;box-shadow:0 0 14px #22e066}#fiaFlag.f-green b{color:#86efac}
+#fiaFlag.f-yellow{border-color:#ffd400;background:linear-gradient(135deg,rgba(62,48,0,.96),rgba(28,20,0,.96))!important;animation:fiaPulse 1s ease-in-out infinite}#fiaFlag.f-yellow .ff-bar{background:#ffd400;box-shadow:0 0 14px #ffd400}#fiaFlag.f-yellow b{color:#fde047}
+#fiaFlag.f-vsc{border-color:#f5b800;background:linear-gradient(135deg,rgba(48,34,0,.97),rgba(14,14,18,.97))!important;animation:fiaPulse .85s ease-in-out infinite}#fiaFlag.f-vsc .ff-bar{background:repeating-linear-gradient(180deg,#ffd400 0 8px,#111 8px 16px);box-shadow:0 0 14px #f5b800}#fiaFlag.f-vsc b{color:#ffe066}
+#fiaFlag.f-sc{border-color:#ff9f0a;background:linear-gradient(135deg,rgba(68,38,0,.97),rgba(24,14,0,.97))!important;animation:fiaPulse .75s ease-in-out infinite}#fiaFlag.f-sc .ff-bar{background:#ff9f0a;box-shadow:0 0 16px #ff9f0a}#fiaFlag.f-sc b{color:#ffd060}
+#fiaFlag.f-red{border-color:#ff2d3d;background:linear-gradient(135deg,rgba(96,8,16,.97),rgba(36,4,8,.97))!important;animation:fiaPulse .6s ease-in-out infinite}#fiaFlag.f-red .ff-bar{background:#ff2d3d;box-shadow:0 0 18px #ff2d3d}#fiaFlag.f-red b{color:#ff8088}
+#fiaFlag.f-blue{border-color:#2596ff;background:linear-gradient(135deg,rgba(8,36,78,.96),rgba(6,16,34,.96))!important}#fiaFlag.f-blue .ff-bar{background:#2596ff;box-shadow:0 0 14px #2596ff}#fiaFlag.f-blue b{color:#7dd3fc}
+#fiaFlag.f-white{border-color:#f1f5f9;background:linear-gradient(135deg,rgba(36,42,54,.96),rgba(14,18,26,.96))!important}#fiaFlag.f-white .ff-bar{background:#f8fafc;box-shadow:0 0 12px rgba(255,255,255,.7)}#fiaFlag.f-white b{color:#fff}
+#fiaFlag.f-bw{border-color:#e2e8f0;background:linear-gradient(135deg,rgba(26,30,38,.97),rgba(8,10,14,.97))!important}#fiaFlag.f-bw .ff-bar{background:linear-gradient(135deg,#fff 50%,#111 50%);border:1px solid #94a3b8;box-shadow:none}#fiaFlag.f-bw b{color:#f8fafc}
+#fiaFlag.f-black{border-color:#ff2d3d;background:rgba(4,4,6,.98)!important}#fiaFlag.f-black .ff-bar{background:#09090b;border:1.5px solid #ff2d3d;box-shadow:none}#fiaFlag.f-black b{color:#ff453a}
+@keyframes fiaPulse{0%,100%{box-shadow:0 0 12px rgba(255,204,0,.28),0 8px 24px rgba(0,0,0,.5)}50%{box-shadow:0 0 26px rgba(255,204,0,.62),0 8px 24px rgba(0,0,0,.5)}}
+body.touch #fiaFlag{top:42px;padding:4px 10px 4px 8px;gap:7px;min-width:160px;max-width:56vw}
+body.touch #fiaFlag .ff-bar{width:10px;height:24px}
+body.touch #fiaFlag b{font-size:11.5px}
+body.touch #fiaFlag small{font-size:9px}
+
+/* ---- v1.5.0 SC Auto-Drive Indicator, Box/Stay-Out Strategy Choice & 3-2-1 Green Flag Countdown ---- */
+#scAutoPill{display:none;position:absolute;top:110px;left:50%;transform:translateX(-50%);z-index:25;align-items:center;gap:8px;padding:5px 14px;border-radius:999px;border:1.5px solid #38bdf8;background:rgba(8,22,42,.92)!important;color:#bae6fd;font-family:"Chakra Petch",Arial,sans-serif;font-size:11.5px;letter-spacing:.9px;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+#scAutoPill.on{display:flex}
+#scAutoPill .sc-dot{width:8px;height:8px;border-radius:50%;background:#38bdf8;box-shadow:0 0 10px #38bdf8;animation:scBlink 1s ease-in-out infinite}
+@keyframes scBlink{0%,100%{opacity:1}50%{opacity:.28}}
+#scPitPop{display:none;position:absolute;top:148px;left:50%;transform:translateX(-50%);z-index:32;flex-direction:column;gap:8px;padding:10px 14px;border-radius:12px;min-width:290px;max-width:min(380px,86vw);border:2px solid #ffd400;background:rgba(10,16,28,.96)!important;box-shadow:0 12px 32px rgba(0,0,0,.62);font-family:"Chakra Petch",Arial,sans-serif;pointer-events:auto}
+#scPitPop.on{display:flex}
+.scp-hdr{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.scp-hdr b{font-size:12.5px;letter-spacing:.7px;color:#fde047}.scp-hdr small{font-size:10px;color:#94a3b8;font-weight:700}
+.scp-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.scp-btns .btn{margin:0;padding:8px 10px;font-size:12px;font-weight:800;justify-content:center}
+#scCd{display:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-58%);z-index:34;flex-direction:column;align-items:center;gap:2px;padding:14px 28px;border-radius:16px;border:2.5px solid #22e066;background:rgba(6,24,14,.94)!important;box-shadow:0 0 36px rgba(34,224,102,.42),0 14px 36px rgba(0,0,0,.65);font-family:"Chakra Petch",Arial,sans-serif;pointer-events:none;text-align:center}
+#scCd.on{display:flex}
+#scCd small{font-size:12px;font-weight:800;letter-spacing:1.1px;color:#bbf7d0;text-transform:uppercase}
+#scCd b{font-size:56px;line-height:1;font-weight:900;color:#4ade80;text-shadow:0 0 22px rgba(34,224,102,.7)}
+body.touch #scAutoPill{top:82px;padding:3px 10px;font-size:9.5px}
+body.touch #scPitPop{top:110px;padding:7px 10px;min-width:230px;gap:5px}
+body.touch .scp-hdr b{font-size:10.5px}
+body.touch .scp-btns .btn{padding:6px 8px;font-size:10.5px}
+body.touch #scCd{padding:10px 20px}
+body.touch #scCd b{font-size:40px}
+body.touch #scCd small{font-size:10px}
+
+/* ==========================================================================
+   v1.5.0 GRID LIGHTS EDITORIAL MOTORSPORT UI (Main Menu, Sub-Menus & Modals)
+   (Previous Arcade Pro UI archived in docs/ui-history/v1.5.0-arcade-pro/)
+   In-Race Broadcast Telemetry HUD (#hud) remains untouched dark motorsport.
+   ========================================================================== */
+:root{--gl-ink:#111318;--gl-muted:#5a6270;--gl-yellow:#ffd400;--gl-yellow-h:#f5c400;--gl-surf:rgba(255,255,255,.95);--gl-soft:#f2f4f8;--gl-line:rgba(17,19,24,.10)}
+
+/* Top Crisp White Editorial Header Bar (Menu & Sub-Menus Only; hidden in-race) */
+#topChrome{position:fixed;top:0;left:0;right:0;height:56px;z-index:22;display:flex;align-items:center;padding:0 max(22px,env(safe-area-inset-left));background:rgba(255,255,255,.96);border-bottom:1px solid var(--gl-line);box-shadow:0 2px 16px rgba(17,19,24,.07);pointer-events:none}
+.gl-brand{display:flex;align-items:center;gap:10px;font-family:"Chakra Petch","Barlow Condensed",Arial,sans-serif;font-size:21px;font-weight:900;letter-spacing:1.2px;color:var(--gl-ink)}
+.gl-flag{width:24px;height:24px;flex:none}
+body.in-race #topChrome{display:none!important}
+body.in-menu #qb{top:9px;right:max(18px,env(safe-area-inset-right));z-index:26;gap:6px;align-items:center}
+body.in-menu #qb .qbtn{background:transparent;border:1px solid transparent;color:var(--gl-ink);font-family:"Chakra Petch",Arial,sans-serif;font-size:12px;font-weight:800;letter-spacing:.7px;padding:7px 11px;border-radius:999px;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;transition:background .14s,transform .12s}
+body.in-menu #qb .qbtn:hover{background:var(--gl-soft);border-color:var(--gl-line)}
+body.in-menu #qb .qbtn.qauth{background:var(--gl-ink)!important;color:#fff!important;border-color:var(--gl-ink)!important;padding:7px 16px;box-shadow:0 4px 12px rgba(17,19,24,.18)}
+body.in-menu #qb .qbtn.qauth:hover{background:#242934!important;transform:translateY(-1px)}
+
+/* Main Menu: Airy Sunlit Live-3D Stage + Rounded Pill Stack + Dark Telemetry Cards */
+#s_main::before{width:42vw;background:linear-gradient(90deg,rgba(244,247,252,.42) 0%,rgba(244,247,252,.14) 58%,rgba(244,247,252,0) 100%)!important}
+#nav.gl-menu{left:max(28px,env(safe-area-inset-left))!important;top:66px!important;bottom:34px!important;width:min(338px,36vw)!important;justify-content:center;gap:10px!important}
+.gl-sec{font-family:"Chakra Petch",Arial,sans-serif;font-size:11px;font-weight:900;letter-spacing:1.8px;color:var(--gl-ink);padding-left:6px;text-shadow:0 1px 10px rgba(255,255,255,.95)}
+.gl-rail{display:flex;flex-direction:column;gap:8px!important;width:100%}
+.mi.ap-item.gl-pill{display:flex!important;align-items:center;gap:12px;width:100%;padding:8px 18px 8px 9px!important;margin:0;border-radius:999px!important;clip-path:none!important;background:rgba(255,255,255,.95)!important;border:1px solid rgba(17,19,24,.09)!important;box-shadow:0 5px 18px rgba(17,19,24,.11)!important;color:var(--gl-ink)!important;text-transform:none!important;letter-spacing:0!important;transition:background .14s ease,transform .14s ease,box-shadow .14s ease}
+.mi.ap-item.gl-pill .gl-ic{width:36px;height:36px;border-radius:50%;background:var(--gl-ink);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none;box-shadow:0 2px 6px rgba(17,19,24,.22)}
+.mi.ap-item.gl-pill .gl-ic svg{width:18px;height:18px;display:block}
+.mi.ap-item.gl-pill .gl-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.12;flex:1;min-width:0}
+.mi.ap-item.gl-pill .ap-lbl{font-family:"Chakra Petch","Barlow Condensed",Arial,sans-serif;font-size:16.5px;font-weight:900;letter-spacing:.7px;text-transform:uppercase;color:var(--gl-ink);line-height:1.05}
+.mi.ap-item.gl-pill .gl-txt small{font-size:11px;font-weight:600;color:var(--gl-muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mi.ap-item.gl-pill .ap-ch{font-size:16px;font-weight:800;color:var(--gl-ink);opacity:.85;margin-left:4px;transition:transform .14s ease}
+.mi.ap-item.gl-pill:hover,.mi.ap-item.gl-pill.sel{background:var(--gl-yellow)!important;border-color:var(--gl-yellow)!important;color:var(--gl-ink)!important;transform:translateX(5px)!important;box-shadow:0 8px 24px rgba(255,212,0,.38),0 4px 12px rgba(17,19,24,.12)!important}
+.mi.ap-item.gl-pill:hover .gl-txt small,.mi.ap-item.gl-pill.sel .gl-txt small{color:#2c313a!important}
+.mi.ap-item.gl-pill:hover .ap-ch,.mi.ap-item.gl-pill.sel .ap-ch{transform:translateX(3px);opacity:1}
+.mi.ap-item.gl-pill.locked{opacity:.92!important}
+.mi.ap-item.gl-pill.locked::after{content:"🔒 LOGIN";font-size:9px;font-weight:900;padding:3px 8px;border-radius:999px;background:var(--gl-ink);border:0;color:var(--gl-yellow);margin-right:2px}
+
+/* Dark Matte Telemetry Cards with Signature Yellow Vertical Bar (Profile + Now Showing Spotlight) */
+.gl-dark-card{position:relative;display:flex;align-items:stretch;gap:12px;background:#111318!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:14px!important;box-shadow:0 14px 34px rgba(17,19,24,.30)!important;color:#fff!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.gl-bar{width:4px;border-radius:4px;background:var(--gl-yellow);flex:none;align-self:stretch;min-height:30px}
+.ap-prof.gl-dark-card{padding:11px 15px 11px 13px!important;border-bottom:none!important;width:100%!important;min-width:0!important;align-items:center;margin-top:4px}
+.ap-prof.gl-dark-card .ap-init{width:32px;height:32px;border-radius:50%;background:rgba(255,212,0,.14);border:1.5px solid var(--gl-yellow);color:var(--gl-yellow);font-size:12px}
+.ap-prof.gl-dark-card .ap-pmeta{flex:1;min-width:0}
+.ap-prof.gl-dark-card .gl-kicker{font-size:9.5px;font-weight:800;letter-spacing:1.2px;color:#9ca3af;text-transform:uppercase}
+.ap-prof.gl-dark-card b{font-size:14px;color:#fff;letter-spacing:.4px}
+.ap-prof.gl-dark-card .gl-badge{font-family:"Chakra Petch",Arial,sans-serif;font-size:12px;font-weight:900;color:var(--gl-yellow);letter-spacing:.6px;padding:3px 9px;border-radius:999px;background:rgba(255,212,0,.12)}
+
+#spotCard.gl-dark-card{position:fixed!important;left:auto!important;top:auto!important;right:max(24px,env(safe-area-inset-right))!important;bottom:max(36px,calc(env(safe-area-inset-bottom) + 28px))!important;width:min(360px,38vw)!important;padding:13px 16px 13px 14px!important;border-top:none!important;z-index:4!important}
+.gl-spot-in{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.gl-spot-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#spotCard .ap-eye{font-size:9.5px;font-weight:900;letter-spacing:1.4px;color:#9ca3af}
+#spotCard .ap-live{font-size:10px;font-weight:800;color:var(--gl-yellow);letter-spacing:.5px}
+#spotCard h3{margin:0;font-size:19px;font-weight:900;letter-spacing:.5px;color:#fff}
+#spotCard p{margin:0 0 6px;font-size:11.5px;line-height:1.38;color:#cbd5e1}
+.gl-spot-ft{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#spotCard .ap-tags{margin:0!important;gap:4px}
+#spotCard .ap-tags span{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);color:#e2e8f0;border-radius:999px;padding:2px 9px;font-size:10px}
+#spotCard .btn.ap-go{width:auto!important;padding:7px 15px!important;border-radius:999px!important;clip-path:none!important;background:var(--gl-yellow)!important;border-color:var(--gl-yellow)!important;color:var(--gl-ink)!important;font-size:12px!important;font-weight:900!important;letter-spacing:.7px}
+#spotCard .btn.ap-go:hover{background:#ffe033!important;transform:translateY(-1px)}
+
+/* Clean Bottom Footer */
+.ap-foot{left:max(28px,env(safe-area-inset-left))!important;right:max(24px,env(safe-area-inset-right))!important;bottom:8px!important;font-size:10.5px;font-weight:700;color:var(--gl-ink);text-shadow:0 1px 8px rgba(255,255,255,.92)}
+.ap-foot kbd{background:rgba(17,19,24,.88);border:none;color:#fff;padding:2px 6px;border-radius:5px}
+.ap-dots i{background:rgba(17,19,24,.24)}.ap-dots i.on{background:var(--gl-yellow);box-shadow:0 0 8px rgba(255,212,0,.7)}
+
+/* ==========================================================================
+   Sub-Menus & Menu Modals (Circuit, Driver, Race Setting, Briefing, Career,
+   Multiplayer, Settings, Auth, Updates, Feedback, Pause, Results)
+   ========================================================================== */
+.scr:not(#s_main){padding-top:68px}
+.scr:not(#s_main) .pg.glass,.modal .glass.mc,.modal .glass.pad{background:var(--gl-surf)!important;color:var(--gl-ink)!important;border:1px solid var(--gl-line)!important;border-radius:18px!important;box-shadow:0 18px 48px rgba(17,19,24,.22)!important;backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important}
+.scr:not(#s_main) h2,.modal h2,.scr:not(#s_main) h3,.modal h3{color:var(--gl-ink)!important;font-family:"Chakra Petch","Barlow Condensed",Arial,sans-serif;font-weight:900;letter-spacing:.6px}
+.scr:not(#s_main) h4,.modal h4{color:#4b5563!important;font-family:"Chakra Petch",Arial,sans-serif;font-weight:800;letter-spacing:1.1px}
+.scr:not(#s_main) .sub,.modal .sub,.scr:not(#s_main) small,.modal small{color:var(--gl-muted)!important}
+.scr:not(#s_main) p,.modal p,.modal label.s{color:#262b35!important}
+
+/* Stepbar Pills */
+.stepbar{gap:6px;margin-bottom:4px}
+.stepbar .st{background:#eaedf3!important;border:1px solid rgba(17,19,24,.08)!important;color:#646d7a!important;border-radius:999px!important;font-weight:800;padding:4px 10px}
+.stepbar .st.done{background:var(--gl-ink)!important;border-color:var(--gl-ink)!important;color:#fff!important}
+.stepbar .st.on{background:var(--gl-yellow)!important;border-color:var(--gl-yellow)!important;color:var(--gl-ink)!important;box-shadow:0 3px 10px rgba(255,212,0,.35)}
+
+/* Clean Editorial Buttons & Chips inside Sub-Menus / Modals */
+.scr:not(#s_main) .btn,.modal .btn{background:var(--gl-soft)!important;border:1px solid rgba(17,19,24,.12)!important;color:var(--gl-ink)!important;border-radius:999px!important;font-family:"Chakra Petch",Arial,sans-serif;font-weight:800;box-shadow:none!important;text-shadow:none!important}
+.scr:not(#s_main) .btn:hover,.modal .btn:hover{background:#e6eaf0!important;border-color:rgba(17,19,24,.24)!important}
+.scr:not(#s_main) .btn.on,.modal .btn.on,.scr:not(#s_main) .btn.is-selected,.modal .btn.is-selected{background:var(--gl-yellow)!important;border-color:var(--gl-yellow)!important;color:var(--gl-ink)!important;box-shadow:0 3px 12px rgba(255,212,0,.34)!important}
+.scr:not(#s_main) .btn.go,.modal .btn.go{background:var(--gl-ink)!important;border-color:var(--gl-ink)!important;color:var(--gl-yellow)!important;box-shadow:0 6px 18px rgba(17,19,24,.22)!important}
+.scr:not(#s_main) .btn.go:hover,.modal .btn.go:hover{background:var(--gl-yellow)!important;border-color:var(--gl-yellow)!important;color:var(--gl-ink)!important}
+
+/* Circuit, Driver, Race Setting, Briefing & Multiplayer Cards */
+.tcard,.dcard,.mcard,.scr:not(#s_main) .card,.modal .card,.tstrip,.rset-col .ar,.sumr{background:#f5f7fa!important;border:1.5px solid rgba(17,19,24,.10)!important;border-radius:14px!important;color:var(--gl-ink)!important;box-shadow:0 2px 8px rgba(17,19,24,.05)!important}
+.tcard b,.dcard b,.mcard b,.trow b,.sumr b,.rset-col .ar span{color:var(--gl-ink)!important}
+.tcard canvas{background:#111318;border-radius:8px;padding:3px}
+.dcard canvas{border-radius:10px;background:#161a24}
+.tcard:hover,.dcard:hover,.mcard:hover{border-color:var(--gl-ink)!important;transform:translateY(-1px)}
+.tcard.on,.dcard.on,.tcard.is-selected,.dcard.is-selected{background:#fff8cc!important;border-color:var(--gl-yellow)!important;box-shadow:0 0 0 2px var(--gl-yellow),0 8px 20px rgba(255,212,0,.22)!important}
+.dcard .sel-tag{background:var(--gl-ink)!important;color:var(--gl-yellow)!important;border-radius:999px!important}
+.lchip,.tchip{border-radius:12px!important;background:#f5f7fa!important;border:1.5px solid rgba(17,19,24,.10)!important;color:var(--gl-ink)!important}
+.lchip .lc-n,.tchip .tc-top,.trow2 small,.modal label.s b{color:var(--gl-ink)!important}
+.tchip .tc-dot{border:1px solid rgba(17,19,24,.30)}
+.lchip.on,.tchip.on,.lchip.is-selected,.tchip.is-selected{background:var(--gl-yellow)!important;border-color:var(--gl-yellow)!important;color:var(--gl-ink)!important}
+.lchip .lc-s,.tchip .tc-meta{color:#4b5563!important}
+.rset-col .ar{flex-wrap:nowrap;gap:6px;padding:5px 8px!important}
+.rset-col .ar>span{white-space:nowrap;font-size:12px;font-weight:700}
+.rset-col .ar .chips{flex-wrap:nowrap;gap:4px;margin-left:auto}
+.rset-col .ar .btn.sm{padding:4px 8px!important;font-size:11px!important;white-space:nowrap}
+.bar{background:rgba(17,19,24,.12)!important}
+.rlist-chips span{background:#e8ecf2!important;color:var(--gl-ink)!important}
+
+/* Career Hub Cards & Standings Tables */
+.cr-gpcard,.cr-row,.cr-tblbox,.cr-res-banner{background:#f5f7fa!important;border:1.5px solid rgba(17,19,24,.10)!important;color:var(--gl-ink)!important}
+.cr-gpcard.cur{background:#fff8cc!important;border-color:var(--gl-yellow)!important}
+.cr-badge{background:var(--gl-ink)!important;color:var(--gl-yellow)!important}
+.cr-tblbox h4{color:var(--gl-ink)!important}
+.cr-tblbox td,.cr-tblbox th,.modal table td,.modal table th{color:var(--gl-ink)!important;border-color:rgba(17,19,24,.10)!important}
+.cr-tblbox tr.me,.modal table tr[style*="background"]{background:#fff3a6!important}
+
+/* Settings Fixed 6-Tab Sidebar, Auth, Updates & Feedback Modals */
+.set-hdr{border-bottom:1px solid var(--gl-line)!important}
+.set-nav{border-right:1px solid var(--gl-line)!important}
+.set-nav .btn{border-radius:10px!important}
+.set-pane h4{color:var(--gl-ink)!important;border-left:3px solid var(--gl-yellow);padding-left:8px}
+.set-foot{border-top:1px solid var(--gl-line)!important}
+.modal .ar{background:#f5f7fa;border:1px solid rgba(17,19,24,.08);border-radius:11px;padding:6px 10px;margin:5px 0}
+.modal .kc{background:var(--gl-ink);color:var(--gl-yellow);border:0;font-weight:800}
+.acc-box{background:#111318!important;border-left:4px solid var(--gl-yellow)!important;color:#fff!important}
+.acc-box b{color:#fff!important}.acc-box small{color:#cbd5e1!important}
+.modal input[type=text],.modal input[type=password],.modal input[type=email],.modal textarea,.scr:not(#s_main) input[type=text]{background:#f3f5f8!important;color:var(--gl-ink)!important;border:1.5px solid rgba(17,19,24,.16)!important;border-radius:10px!important}
+.modal input:focus,.modal textarea:focus{border-color:var(--gl-ink)!important;box-shadow:0 0 0 3px rgba(255,212,0,.4)!important}
+details.nitem,.upd-ver{background:#f5f7fa!important;border:1px solid rgba(17,19,24,.10)!important;border-left:4px solid var(--gl-yellow)!important;color:var(--gl-ink)!important}
+details.nitem summary b,.upd-vh b{color:var(--gl-ink)!important}
+details.nitem p,.upd-ul li{color:#374151!important}
+.nver{background:var(--gl-ink)!important;color:var(--gl-yellow)!important}
+
+/* Compact Mobile Landscape Overrides for Grid Lights UI (Zero Scroll on 360px-450px phones) */
+@media (max-height:500px),(max-width:700px){
+ #topChrome{height:40px;padding:0 max(12px,env(safe-area-inset-left))}
+ .gl-brand{font-size:15px;gap:6px}.gl-flag{width:17px;height:17px}
+ body.in-menu #qb{top:5px;right:max(8px,env(safe-area-inset-right));gap:4px}
+ body.in-menu #qb .qbtn{padding:4px 8px;font-size:10px}
+ body.in-menu #qb .qbtn.qauth{padding:4px 11px}
+ .scr:not(#s_main){padding-top:46px!important}
+ #nav.gl-menu{left:max(12px,env(safe-area-inset-left))!important;top:44px!important;bottom:22px!important;width:min(246px,40vw)!important;gap:4px!important}
+ .gl-sec{font-size:8.5px;letter-spacing:1.3px}
+ .gl-rail{gap:4px!important}
+ .mi.ap-item.gl-pill{padding:4px 11px 4px 6px!important;gap:7px}
+ .mi.ap-item.gl-pill .gl-ic{width:24px;height:24px}.mi.ap-item.gl-pill .gl-ic svg{width:13px;height:13px}
+ .mi.ap-item.gl-pill .ap-lbl{font-size:11.5px}.mi.ap-item.gl-pill .gl-txt small{font-size:8.5px;margin-top:0}
+ .mi.ap-item.gl-pill .ap-ch{font-size:12px}
+ .ap-prof.gl-dark-card{padding:6px 10px 6px 8px!important;gap:7px;margin-top:2px;border-radius:10px!important}
+ .ap-prof.gl-dark-card .ap-init{width:22px;height:22px;font-size:9.5px}
+ .ap-prof.gl-dark-card .gl-kicker{font-size:7.5px}.ap-prof.gl-dark-card b{font-size:10.5px}.ap-prof.gl-dark-card .gl-badge{font-size:9px;padding:2px 6px}
+ #spotCard.gl-dark-card{right:max(12px,env(safe-area-inset-right))!important;bottom:24px!important;width:min(258px,43vw)!important;padding:8px 11px 8px 9px!important;border-radius:11px!important}
+ #spotCard h3{font-size:13.5px}#spotCard p{font-size:9.5px;margin-bottom:4px}#spotCard .btn.ap-go{padding:4px 10px!important;font-size:10px!important}
+ .ap-foot{bottom:4px!important;font-size:8.5px}
+}
+
+/* ==========================================================================
+   v1.5.0 FULL-SCREEN SUB-MENUS + CUSTOMISE 3D STUDIO + DAILY CHALLENGE CARD
+   ========================================================================== */
+.gl-daily{cursor:pointer;text-align:left;transition:transform .14s ease,box-shadow .14s ease}
+.gl-daily:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(17,19,24,.38)!important}
+.gl-daily.done .gl-bar{background:#22e066!important}
+.gl-daily.done .gl-badge{background:rgba(34,224,102,.16)!important;color:#4ade80!important}
+
+/* Full-Screen Editorial Sub-Menu Expansion (Desktop & Tablet; Driver/Customise keep right 3D stage open!) */
+.scr:not(#s_main):not(#s_driver):not(#s_custom){align-items:stretch!important;justify-content:center!important;padding:66px 24px 18px!important}
+.scr:not(#s_main):not(#s_driver):not(#s_custom) .fxbox{width:min(1180px,96vw)!important;max-width:none!important;height:calc(100dvh - 84px)!important;max-height:calc(100dvh - 84px)!important;padding:20px 26px!important;gap:12px!important}
+#s_circuit .cg{grid-template-columns:repeat(3,1fr)!important;gap:12px!important;align-content:stretch}
+#s_circuit .tcard{padding:12px 14px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+#s_circuit .tcard canvas{width:154px!important;height:78px!important}
+#s_circuit .tcard b{font-size:15px!important}
+#s_rset .rset-grid{gap:24px!important;align-items:start}
+#s_rset .rset-col{gap:7px!important}
+#s_rset .rset-col .ar{padding:7px 12px!important}
+#s_ready .brief-grid{gap:24px!important;align-items:center}
+#s_ready .card canvas{width:210px;height:126px}
+#s_ready .brief-sum{padding:18px 20px!important;gap:10px!important;font-size:15px!important}
+#s_career .cr-gpgrid{gap:10px!important}
+#set .set-mc{width:min(960px,94vw)!important;height:min(560px,86dvh)!important}
+
+/* Left-Docked 3D Showcase Studios (Team & Driver + Customise Studio) */
+#s_driver,#s_custom{align-items:stretch!important;justify-content:flex-start!important;padding:66px 24px 18px!important}
+#s_driver .drv-box,#s_custom .cus-box{width:min(460px,43vw)!important;height:calc(100dvh - 84px)!important;max-height:calc(100dvh - 84px)!important;padding:18px 20px!important;gap:10px!important}
+.cus-body{display:flex;flex-direction:column;gap:8px;overflow-y:auto;padding-right:4px}
+.cus-body h4{margin:4px 0 2px;font-size:11px;letter-spacing:1.1px}
+.cus-body .ar{background:#f5f7fa;border:1px solid rgba(17,19,24,.10);border-radius:12px;padding:7px 11px;margin:2px 0;gap:8px}
+.cus-body .ar>span{color:var(--gl-ink)!important;font-size:12.5px;font-weight:700}
+#s_custom .ffoot{display:flex;gap:10px;align-items:center}
+#cusReset{width:auto!important;flex:0 0 auto;padding:10px 20px!important}
+#cusDone{width:auto!important;flex:1;white-space:nowrap}
+.sw-grid{display:flex;flex-wrap:wrap;gap:8px}
+.sw-btn{width:32px;height:32px;border-radius:50%;border:2px solid rgba(17,19,24,.22);cursor:pointer;transition:transform .12s,box-shadow .12s;padding:0;box-shadow:inset 0 2px 4px rgba(255,255,255,.3)}
+.sw-btn:hover{transform:scale(1.1)}
+.sw-btn.sw-sel{border:2.5px solid #111318;box-shadow:0 0 0 3px #ffd400;transform:scale(1.12)}
+.cus-num b{font-family:"Chakra Petch",Arial,sans-serif;font-size:20px;font-weight:900;color:#111318;min-width:44px;text-align:center}
+
+/* Compact Mobile Landscape Overrides for Full-Screen Sub-Menus & Customise */
+@media (max-height:500px),(max-width:700px){
+ .scr:not(#s_main):not(#s_driver):not(#s_custom){padding:44px 10px 6px!important}
+ .scr:not(#s_main):not(#s_driver):not(#s_custom) .fxbox{width:96vw!important;height:calc(100dvh - 50px)!important;max-height:calc(100dvh - 50px)!important;padding:8px 12px!important;gap:4px!important}
+ #s_circuit .cg{gap:5px!important}#s_circuit .tcard{padding:4px 6px!important}#s_circuit .tcard canvas{width:64px!important;height:32px!important}#s_circuit .tcard b{font-size:10.5px!important}
+ #s_driver,#s_custom{padding:44px 10px 6px!important}
+ #s_driver .drv-box,#s_custom .cus-box{width:min(350px,46vw)!important;height:calc(100dvh - 50px)!important;max-height:calc(100dvh - 50px)!important;padding:8px 10px!important;gap:4px!important}
+ .sw-btn{width:22px;height:22px}.sw-grid{gap:5px}
+ .cus-num b{font-size:14px}
 }
